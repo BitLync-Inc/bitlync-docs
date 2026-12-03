@@ -1,1 +1,1 @@
-POST /sandbox/reset is disabled on the public demo host; the published demo key cannot empty the demo tenant.
+Bitlync docs: https://docs.bitlync.com. Public OpenAPI: https://docs.bitlync.com/openapi.json.
