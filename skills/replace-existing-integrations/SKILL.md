@@ -26,7 +26,7 @@ The job: they already wrote vendor clients. They change those calls to Bitlync. 
 
 ## Phase 1 — Inventory
 
-1. List the vendor APIs they call today (your stack first: ConnectWise, Halo, SuperOps). SuperOps is sandbox only for now, and live writes stay gated. On sandbox, SuperOps checks the API key only and does not open a live connection: no live tickets, companies, or agreements yet. `POST /tenants/{tenant_id}/companies/write` can write the contract-link value to one existing SuperOps client custom field (`psa.company.update`, off by default). That write does not create the field or the company, and it is not generally available.
+1. List the vendor APIs they call today (your stack first: ConnectWise, Halo, SuperOps). SuperOps is sandbox only for now. On sandbox, SuperOps checks the API key only and does not open a live connection: no live tickets, companies, or agreements yet. `POST /tenants/{tenant_id}/companies/write` can write the contract-link value to one existing SuperOps client custom field (`psa.company.update`, off by default). That write does not create the field or the company. Live SuperOps writes stay off until Bitlync turns on its SuperOps live gate (`SUPEROPS_LIVE_VERIFIED` must be exactly true).
 2. For each, list the operations they use (list/get/create/update/close) and the fields they depend on.
 3. Map each to a Bitlync word: Ticket, Company, Contact, Device, Agreement, Billing line item, Project.
 4. Mark a missing route as missing. Do not describe a route that is not in these docs.
