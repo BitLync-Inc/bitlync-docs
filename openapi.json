@@ -2611,6 +2611,17 @@
       "ExperienceConfigBody": {
         "description": "ISV MSP-experience config center (Eng #1) \u2014 category templates + branding.\n\nPrimary: ``category_profiles`` keyed by psa/rmm/documentation/grc/commerce\n(ISV labels PSA/RMM/Docs/CS/Commerce). Vendors inherit the category\ntemplate + offerable-verb filter. Optional ``capability_profile`` remains\nfor Advanced per-vendor override / legacy. Access is list[verb]; Never\nexclusive. Badge OFF.",
         "properties": {
+          "billing_window_start": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Billing Window Start"
+          },
           "brand_color": {
             "anyOf": [
               {
@@ -2678,6 +2689,17 @@
               }
             ],
             "title": "Category Profiles"
+          },
+          "connect_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Connect Slug"
           },
           "display_name": {
             "anyOf": [
@@ -4054,7 +4076,7 @@
           },
           "overwrite_hand_edit": {
             "default": false,
-            "description": "Optional. Halo contract link only. When the MSP changed the value by hand in their stack after Bitlync last wrote it, the write is kept back with 409 hand_edit_kept. Send true to replace their value.",
+            "description": "Optional. Halo and SuperOps contract link. When the MSP changed the value by hand in their stack after Bitlync last wrote it, the write is kept back with 409 hand_edit_kept. Send true to replace their value.",
             "title": "Overwrite Hand Edit",
             "type": "boolean"
           },
@@ -4068,7 +4090,7 @@
                 "type": "null"
               }
             ],
-            "description": "Optional vendor-native field bag for company custom fields (Halo Client customfields/cf*, ConnectWise customFields: [{ id, value }]). Grant-checked (psa.company.update, default off). Not `.raw` (.raw is read-only). Unsupported field types are refused with a clear 422. We do not guarantee every native field.",
+            "description": "Optional vendor-native field bag for company custom fields (Halo Client customfields/cf*, ConnectWise customFields: [{ id, value }], SuperOps customFields: [{ id or name, value }]). Grant-checked (psa.company.update, default off). Not `.raw` (.raw is read-only). Unsupported field types are refused with a clear 422. We do not guarantee every native field.",
             "title": "Vendor Native"
           }
         },
@@ -4262,7 +4284,7 @@
   "info": {
     "description": "Canonical read + act surface over the connected MSP stack. Writes are real; test them in the sandbox. Every write takes an idempotency_key (replay never duplicates). Fan-out writes return an explicit per-target envelope \u2014 partial is a first-class outcome. Every tenant-scoped response carries a top-level `sandbox` boolean: true means the tenant's connected stack is simulated (fixture-backed sandbox), false means production \u2014 simulated data is never mistakable for real.\n\n**Grant keys** (connect UI, MSP permissions, this contract): `psa.company.read`, `psa.company.update`, `psa.company.field.create`, `psa.company.events`, `psa.contact.read`, `psa.contact.create`, `psa.ticket.read`, `psa.ticket.create`, `psa.ticket.update`, `psa.ticket.events`, `psa.time.write`, `psa.agreement.read`, `psa.agreement.line.write`, `psa.project.read`, `psa.project.write`, `psa.project.create`, `psa.opportunity.write`, `psa.config.read`, `psa.config.write`, `rmm.device.read`, `rmm.device.events`, `rmm.device.write`, `docs.document.read`, `docs.document.write`, plus existing `commerce` read/write. `never.delete`, `never.setup_tables`, `psa.company.create` and `psa.agreement.create` always refuse: vendors never create PSA companies, agreements or billing lines; `psa.agreement.line.write` only updates quantities on existing PSA lines the vendor matched (via the mapping API). A write without the grant returns `grant_missing` with `needed`, one English sentence, and `doc_url`. Leftover `psa_company_update_refused` means the grant is present and policy still refused.\n\n**Escape hatch:** Canonical first. Every canonical object includes `vendor: {connector, native_id, native}` on reads (`native` is the raw vendor object; `.raw` is the same payload). `.raw` and `vendor.native` are read-only extra fields. Writes accept optional `vendor_native` after the write grant on tickets and on `POST /companies/write` (company custom fields; grant `psa.company.update`, default off). We do not guarantee every native field.\n\n**Developer docs:** [Quickstart](/docs/quickstart) \u00b7 [Billing](/docs/billing) \u00b7 [Alerts](/docs/alerts) \u00b7 [Object dictionary](/docs/object-dictionary) \u00b7 [What we write](/docs/object-dictionary#what-we-write) \u00b7 [Error codes](/docs/errors) \u00b7 Try it out below (paste your sandbox API key into Authorize).",
     "title": "Bitlync API",
-    "version": "0.100.0",
+    "version": "0.101.0",
     "x-error-catalog": "/docs/errors",
     "x-object-dictionary": "/docs/object-dictionary",
     "x-quickstart": "/docs/quickstart"
@@ -11859,7 +11881,7 @@
     },
     "/tenants/{tenant_id}/companies/write": {
       "post": {
-        "description": "Update an existing PSA company with custom-field values via\n`vendor_native`. Grant `psa.company.update` (default off; missing \u2192\n`grant_missing`). Never creates a company. dry_run returns the planned\nvendor payload without mutating. On a production PSA connection the\nwrite is refused (`psa_company_update_refused`). On a vendor sandbox\ninstance Bitlync operates (HaloPSA only), the company must exist\n(checked on dry_run too); a commit writes the fields, reads the\ncompany back, and `raw.read_back` lists each field with `matched`.\n`success` is false when any field did not read back as written.\nOptional `ensure_custom_field` creates the field definition when it\nis missing (Halo rich text, ConnectWise URL) and then writes the\nvalue. It does not create a company, a tab, or a pod. ConnectWise\nuses the same sandbox-host allowlist as Halo. On the Halo contract\nlink, a value the MSP changed by hand after Bitlync last wrote it is\nkept (409 `hand_edit_kept`); send `overwrite_hand_edit: true` to\nreplace it.",
+        "description": "Update an existing PSA company with custom-field values via\n`vendor_native`. Grant `psa.company.update` (default off; missing \u2192\n`grant_missing`). Never creates a company. dry_run returns the planned\nvendor payload without mutating. A generic custom-field write on a\nproduction PSA connection is refused (`psa_company_update_refused`).\nThe contract-link value is the exception. Halo (production profile,\nstored field id), ConnectWise (sandbox-host allowlist), and SuperOps\n(verified-tenant gate) write that stored field on an existing company.\nThe company must exist (checked on dry_run too). A commit writes the\nfield, reads the company back, and `raw.read_back` lists it with\n`matched`. `success` is false when it did not read back as written.\nA live Halo or SuperOps write with no stored field id is\n`company_field_not_provisioned`. Optional `ensure_custom_field`\ncreates the field definition when it is missing (Halo rich text,\nConnectWise URL) and then writes the value. It does not create a\ncompany, a tab, or a pod. On the Halo and SuperOps contract link, a\nvalue the MSP changed by hand after Bitlync last wrote it is kept\n(409 `hand_edit_kept`); send `overwrite_hand_edit: true` to replace\nit.",
         "operationId": "write_company_tenants__tenant_id__companies_write_post",
         "parameters": [
           {
