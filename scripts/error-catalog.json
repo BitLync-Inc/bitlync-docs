@@ -1,6 +1,6 @@
 {
   "source": "bitlync-core api/dx/error_catalog.py build_error_catalog()",
-  "core_commit": "ad7b1c21",
+  "core_commit": "1e2cf6ef",
   "public_export_note": "Public docs list the catalog codes that remain after the public OpenAPI export drops sandbox_reset_disabled.",
   "excluded": [
     {
@@ -116,9 +116,24 @@
       "meaning": "The company exists but is inactive, so it was not written."
     },
     {
+      "code": "company_map_conflict",
+      "http_status": 409,
+      "meaning": "The company map changed since you loaded it or conflicts with another mapping. Reload the company map and try again."
+    },
+    {
+      "code": "company_map_unavailable",
+      "http_status": 503,
+      "meaning": "The company map is unavailable right now. Try again later."
+    },
+    {
       "code": "company_match_ambiguous",
       "http_status": 422,
       "meaning": "More than one company match exists, so Bitlync did not create or match a company."
+    },
+    {
+      "code": "company_skipped",
+      "http_status": 409,
+      "meaning": "The MSP skipped this company for your integration in Map companies. The company stays excluded from syncing, alerts, and billing until the MSP removes the skip."
     },
     {
       "code": "config_conflict",
@@ -129,6 +144,11 @@
       "code": "distributor_required",
       "http_status": 422,
       "meaning": "A distributor company create needs a connected distributor."
+    },
+    {
+      "code": "export_too_large",
+      "http_status": 413,
+      "meaning": "The CSV export is over 10,000 rows. Use the paginated JSON endpoint instead."
     },
     {
       "code": "feature_off",
@@ -239,6 +259,16 @@
       "code": "tenant_access_denied",
       "http_status": 403,
       "meaning": "The key is valid but is not allowed for this tenant."
+    },
+    {
+      "code": "ticket_company_lookup_failed",
+      "http_status": 503,
+      "meaning": "Bitlync could not read the ticket from your stack to check for skipped companies. The write was not sent. Try again later."
+    },
+    {
+      "code": "ticket_company_unknown",
+      "http_status": 409,
+      "meaning": "Bitlync could not find the company for this ticket while skipped companies are in effect. Check that the ticket exists and has a company, then try again."
     },
     {
       "code": "ticket_not_linked",

@@ -35,7 +35,7 @@ def render(catalog: dict) -> str:
         status = html.escape(str(row["http_status"]))
         meaning = html.escape(row["meaning"])
         rows.append(
-            "      <tr>"
+            f'      <tr id="{code}">'
             f'<td><code>{status}</code></td>'
             f'<td><code>{code}</code></td>'
             f"<td>{meaning}</td>"
@@ -82,8 +82,8 @@ def main() -> int:
     args = parser.parse_args()
     catalog = load_catalog()
     errors = catalog["errors"]
-    if len(errors) != 51:
-        print(f"expected 51 public error codes, found {len(errors)}", file=sys.stderr)
+    if len(errors) != 57:
+        print(f"expected 57 public error codes, found {len(errors)}", file=sys.stderr)
         return 1
     codes = [row["code"] for row in errors]
     if len(set(codes)) != len(codes):
