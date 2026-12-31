@@ -70,6 +70,8 @@
     <p class="lede">Autotask, ConnectWise, Halo, SuperOps, and Syncro. For the MSP connecting so an ISV can use Bitlync. Not Azure.</p>
   </div>
 
+  <p class="note">The Connect progress bar shows <strong>Choose → Authorize → Configure → Map companies → Done</strong>.</p>
+
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">Before you start</h3>
   <ul class="note" style="padding-left:1.2em">
     <li>ISV has a Bitlync key and a tenant for this MSP</li>
@@ -78,7 +80,7 @@
     <li>Decide which stack is first for this MSP: Autotask, ConnectWise, Halo, SuperOps, or Syncro. One connection at a time</li>
   </ul>
 
-  <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">1. Open Connect</h3>
+  <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">1. Open Connect: Choose</h3>
   <ul class="note" style="padding-left:1.2em">
     <li>From the ISV product (or Bitlync link), MSP opens the <strong>hosted Connect</strong> link for that vendor</li>
     <li>MSP accepts <strong>MSP Connect Terms</strong> before keys save</li>
@@ -93,7 +95,7 @@
   </ul>
 
 
-  <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">2. Keys and permissions</h3>
+  <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">2. Authorize: keys and permissions</h3>
   <ul class="note" style="padding-left:1.2em">
     <li>Paste credentials</li>
     <li>Halo credential type: create a Halo API application that uses the client credentials grant (Client ID and Secret) with the <code class="inline">all</code> scope. Other Halo auth methods (e.g. username/password or authorization code) cannot create custom fields, so Bitlync setup fails with them</li>
@@ -104,37 +106,21 @@
     <li>Prefer a <code class="inline">dry_run</code> / preview where the product offers it before real writes</li>
   </ul>
 
-  <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">3. Map companies (Match / company import from PSA / Skip)</h3>
-  <p class="note">PSA companies are the book. Match links an ISV customer. Company import creates that customer in the ISV.</p>
-  <div class="cov-wrap">
-    <table class="cov">
-      <thead><tr><th scope="col">Choice</th><th scope="col">Meaning</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Match</th><td>Link to a customer that already exists in the ISV. Exact same name may auto-fill Match</td></tr>
-        <tr><th scope="row">Company import from PSA</th><td>Create that customer in the ISV from the PSA company</td></tr>
-        <tr><th scope="row">Skip</th><td>Not a customer (internal / test). Leave unmatched</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <ul class="note" style="padding-left:1.2em">
-    <li>Review rows that need a choice (<strong>Needs match</strong> = not chosen yet — not a fourth outcome)</li>
-    <li>Ambiguous names: Match by hand</li>
-    <li>Exact-name hits may auto-Match — that is Match, not import</li>
-  </ul>
+  <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">3. Configure and Done</h3>
+  <p class="note">When alerts are on, Connect shows Configure so the MSP can choose where alerts go, then moves to Done. When alerts are off, a live connection goes from Authorize to Done. The progress bar still shows Map companies, but live Connect skips that screen for now.</p>
 
-  <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">4. Bulk company import (unmatched)</h3>
-  <p class="note">When many PSA companies should become ISV customers (~dozens to ~150):</p>
+  <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">4. Match companies</h3>
+  <p class="note">For Autotask, ConnectWise, and Halo, Bitlync matches customers automatically when an identifier or name points to one company, ignoring case and punctuation in names. Ambiguous or conflicting matches stay unmatched.</p>
   <ul class="note" style="padding-left:1.2em">
-    <li>Let exact-name <strong>Match</strong> run first</li>
-    <li>Preview with <code class="inline">dry_run</code>: who will import, who is skipped (already Matched, Skip, ambiguous, not selected)</li>
-    <li>Explicit MSP action only: <strong>Import all unmatched</strong> and/or <strong>multi-select</strong> then import</li>
-    <li>Import is an explicit MSP action. Ambiguous rows stay unmatched</li>
-    <li>Run for real: watch <strong>per-row</strong> progress and errors. A failed row stays unmatched for retry; successes stay</li>
+    <li>In the MSP portal under Mapping &gt; Customers, the MSP can match an existing customer to a company in their stack, change a match, or skip an unmatched company</li>
+    <li>The Map companies screen in live Connect is not currently available</li>
+    <li>Importing companies as new customers into the ISV, including bulk import, is not currently available</li>
+    <li>Read matched customers with <code class="inline">GET /tenants/{tenant_id}/identity/mappings</code> and unmatched customers with <code class="inline">GET /tenants/{tenant_id}/identity/unmapped</code></li>
   </ul>
 
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">5. Contacts (list / match only)</h3>
   <ul class="note" style="padding-left:1.2em">
-    <li>After companies are mapped, read <strong>contacts</strong> under those companies</li>
+    <li>Read <strong>contacts</strong> under the companies in your stack</li>
     <li>Match on company + email (and vendor id when present)</li>
     <li>List and match contacts. Match on company and email, and on vendor id when it is present</li>
   </ul>
@@ -148,14 +134,14 @@
 
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">7. Smoke check before calling it live</h3>
   <ul class="note" style="padding-left:1.2em">
-    <li>Companies: Match and/or company import from PSA worked for the rows you care about</li>
+    <li>Companies: you can read the companies you care about, and the customers you matched are listed as matched</li>
     <li>Contacts: list/match under a mapped company</li>
     <li>Ticket: dry_run then one real create (or update) on a lab/low-risk company</li>
     <li>Billing: the MSP matches each service to an existing line on an existing agreement. You send an absolute quantity (0 stops billing). Bitlync never creates agreements or lines</li>
   </ul>
 
-  <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">8. Alerts</h3>
-  <p class="note">When alerts are on, Connect adds an alerts setup step. Back returns to the previous step. Continue saves and moves on. Choose where alerts go in your stack. Type is required. Subtype (ConnectWise), Item, and the Halo subcategory are optional and default to None. The message "ConnectWise requires Subtype on {board}." appears only when your stack mandates Subtype.</p>
+  <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">8. Configure: alerts</h3>
+  <p class="note">When alerts are on, Connect shows alerts setup in Configure. Back returns to the previous step. Continue saves and moves on. Choose where alerts go in your stack. Type is required. Subtype (ConnectWise), Item, and the Halo subcategory are optional and default to None. The message "ConnectWise requires Subtype on {board}." appears only when your stack mandates Subtype.</p>
   <ul class="note" style="padding-left:1.2em">
     <li>If the page cannot save, it says "Reload the page and try again."</li>
     <li>If saves come too fast, it says "Too many saves. Wait a minute and try again."</li>
