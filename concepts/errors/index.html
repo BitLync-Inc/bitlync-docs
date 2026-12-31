@@ -156,6 +156,7 @@
   <p class="note" id="psa_contact_create_refused"><code class="inline">psa_contact_create_refused</code>: creating contacts in your stack is not enabled on this connection.</p>
   <p class="note" id="psa_contact_delete_refused"><code class="inline">psa_contact_delete_refused</code>: deleting contacts in your stack is not enabled on this connection.</p>
   <p class="note" id="password_record_refused"><code class="inline">password_record_refused</code>: Bitlync does not write password records.</p>
+  <p class="note" id="stack_key_field"><code class="inline">stack_key_field</code>: Connect returns 422 when one or more credential fields are invalid. The response lists them in <code class="inline">details.fields</code>.</p>
   <p class="note">422 <code class="inline">autotask_udf_missing_create_in_autotask</code>: you tried to write to an Autotask field that is missing or inactive. The MSP creates the field in Autotask first, then you retry.</p>
   <p class="note">422 <code class="inline">company_field_type_refused</code>: the Autotask field is not a writable text or URL field. This includes picklist, number, date, boolean, reference, and read-only fields. Use a writable text or URL field.</p>
   <p class="note">409 <code class="inline">hand_edit_kept</code>: the Autotask field contains a different value that Bitlync did not write. Autotask ignores <code class="inline">overwrite_hand_edit</code>. The MSP clears the field in Autotask, then you retry.</p>

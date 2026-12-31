@@ -534,7 +534,8 @@ footer a:hover{color:var(--dtext)}
 .err-table{min-width:0;width:100%}
 .err-table td,.err-table th{white-space:normal;vertical-align:top}
 .err-table td:nth-child(2) code{word-break:break-word}
-.err-table tbody tr[id],#internal_error,#contact_match_ambiguous,#psa_contact_create_refused,#psa_contact_delete_refused,#password_record_refused{scroll-margin-top:88px}
+.err-table tbody tr[id],#internal_error,#contact_match_ambiguous,#psa_contact_create_refused,#psa_contact_delete_refused,#password_record_refused,#stack_key_field{scroll-margin-top:88px}
+article.obj[id],#ref-tickets{scroll-margin-top:88px}
 
 code.inline{overflow-wrap:anywhere}
 
