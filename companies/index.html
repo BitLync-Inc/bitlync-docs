@@ -32,6 +32,7 @@
       <p class="docs-grp">Get started</p>
       <a href="/">Overview</a>
       <a href="/quickstart/">Quickstart</a>
+      <a href="/use-cases/">Use cases</a>
       <p class="docs-grp">Authentication</p>
       <a href="/authentication/">API keys</a>
       <p class="docs-grp">Core objects</p>
@@ -78,7 +79,7 @@
   </article>
 <p class="note"><code class="inline">GET</code> contacts to list and match. An exact PSA company name fills Match. An ambiguous name stays Needs match. Each row is Match, company import from PSA, or Skip. Company import creates the customer in the ISV. PSA company create is not supported: companies are created by the MSP, and <code class="inline">POST /tenants/{tenant_id}/companies</code> to the PSA returns 403 <code class="inline">company_create_not_supported</code>. Pax8 matches a company it already has, then creates the rest.</p>
   <div class="code">
-    <div class="hd"><b>body</b><button class="copy" type="button" data-copy="{
+    <div class="hd"><b>POST /tenants/{tenant_id}/companies</b><button class="copy" type="button" data-copy="{
   &quot;name&quot;: &quot;Brightside Pediatrics&quot;,
   &quot;dry_run&quot;: true
 }">Copy</button></div>
