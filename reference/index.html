@@ -253,6 +253,10 @@
       <button type="button" data-goto="ref-devices" data-copy="{&quot;raw&quot;:{}}">raw</button>
     </div>
   </article>
+  <article class="obj" id="docs-project">
+    <h3>Project</h3>
+    <p class="note">ConnectWise and Halo read projects and ignore <code class="inline">project_source_id</code> on <code class="inline">POST /tenants/{tenant_id}/tickets</code> and <code class="inline">POST /tenants/{tenant_id}/findings/route</code>. On a live ConnectWise connection, creating with the project write-back target is refused, and <code class="inline">dry_run</code> previews that request. Live ConnectWise creation with the service ticket target posts a service ticket. Halo with the project write-back target posts a ticket with a project-class ticket type.</p>
+  </article>
   <article class="obj" id="docs-agreement">
     <h3>Agreement</h3>
     <p class="note">GET /tenants/{tenant_id}/agreements. Recurring MSP service billing arrangement. The public word is Agreement.</p>
