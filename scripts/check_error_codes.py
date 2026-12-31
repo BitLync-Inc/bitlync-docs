@@ -31,6 +31,7 @@ ADDITIONAL = {
     "psa_contact_create_refused",
     "psa_contact_delete_refused",
     "password_record_refused",
+    "stack_key_field",
 }
 
 
@@ -151,7 +152,7 @@ def check_core_links(core: str) -> int:
     excluded = {row["code"] for row in catalog.get("excluded", [])}
     links = set()
     root = Path(core)
-    for folder in ("api", "canonical", "connectors", "routing"):
+    for folder in ("api", "canonical", "connect", "connectors", "routing"):
         for path in sorted((root / folder).rglob("*.py")):
             text = path.read_text(encoding="utf-8")
             if "/docs/errors" not in text:
