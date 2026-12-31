@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="index,follow"/>
+<title>Tickets · Bitlync docs</title>
+<meta name="description" content="Read and write tickets through one shape."/>
+<link rel="canonical" href="https://docs.bitlync.com/tickets/"/>
+<meta property="og:title" content="Tickets · Bitlync docs"/>
+<meta property="og:description" content="Read and write tickets through one shape."/>
+<meta property="og:url" content="https://docs.bitlync.com/tickets/"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/styles.css"/>
+</head>
+<body class="docs">
+<a class="skip" href="#docs-main">Skip to content</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="https://www.bitlync.com/"><svg class="mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M4.5 7.2C12 7.2 15.2 16 22.4 16"/><path d="M4.5 11.6C11.2 11.6 15 16 22.4 16"/><path d="M4.5 16C12 16 16 16 22.4 16"/><path d="M4.5 20.4C11.2 20.4 15 16 22.4 16"/><path d="M4.5 24.8C12 24.8 15.2 16 22.4 16"/></g><circle cx="24.3" cy="16" r="1.25" fill="currentColor"/></svg> bitlync</a>
+    <a class="docs-chip" href="/">Docs</a>
+  </div>
+</header>
+<main>
+<div class="page on" id="page-docs">
+  <div class="wrap docs-shell">
+    <nav class="docs-tree" id="docs-nav" aria-label="Docs">
+      <p>Docs</p>
+      <p class="docs-grp">Get started</p>
+      <a href="/">Overview</a>
+      <a href="/quickstart/">Quickstart</a>
+      <p class="docs-grp">Authentication</p>
+      <a href="/authentication/">API keys</a>
+      <p class="docs-grp">Core objects</p>
+      <a href="/tickets/" class="on">Tickets</a>
+      <a href="/companies/">Companies and contacts</a>
+      <a href="/members-and-time/">Members and time</a>
+      <a href="/devices/">Devices</a>
+      <a href="/projects/">Projects</a>
+      <a href="/agreements/">Agreements</a>
+      <p class="docs-grp">Billing and holds</p>
+      <a href="/billing/">Quantities</a>
+      <a href="/billing/holds/">Holds and review</a>
+      <p class="docs-grp">Webhooks</p>
+      <a href="/concepts/webhooks/">Webhooks</a>
+      <a href="/concepts/delivery/">Delivery</a>
+      <p class="docs-grp">Connect</p>
+      <a href="/quickstart/connect-checklist/">Connect checklist</a>
+      <a href="/concepts/msp-permissions/">MSP permissions</a>
+      <a href="/alerts/">Alerts setup</a>
+      <p class="docs-grp">Errors</p>
+      <a href="/concepts/errors/">Error codes</a>
+      <p class="docs-grp">PSA differences</p>
+      <a href="/psa-differences/">What differs by stack</a>
+      <a href="/psa-differences/#coverage">Coverage</a>
+      <p class="docs-grp">Reference</p>
+      <a href="/reference/">Routes and OpenAPI</a>
+      <a href="/migrations/">Migrations</a>
+      <a href="/concepts/rate-limits/">Rate limits</a>
+    </nav>
+    <div class="docs-main" id="docs-main">
+  <div class="docs-hero">
+    <p class="kicker">Core objects</p>
+    <h1>Tickets.</h1>
+    <p class="lede">GET and POST /tenants/{tenant_id}/tickets.</p>
+  </div>
+<article class="obj" id="docs-ticket">
+    <h3>Ticket</h3>
+    <p class="note">GET and POST /tenants/{tenant_id}/tickets. Tickets are two-way when the MSP grants it. You can create, update, and close. You can subscribe to events when the MSP changes the ticket in their PSA. When a ticket is created, updated, noted, closed, or reopened, you can list those events or get a signed webhook. After a tenant sync, <code class="inline">GET /tenants/{id}/connections/events?kind=ticket.closed</code> (also created, updated, noted, reopened). Optional signed webhook. Grant is the connection (<code class="inline">psa.ticket.events</code>). Missing is <code class="inline">grant_missing</code>. When a device is created or updated, you can list those events or get a signed webhook. After a tenant sync, <code class="inline">GET /tenants/{id}/connections/events?kind=device.updated</code> (also created). Optional signed webhook. Grant is the connection (<code class="inline">rmm.device.events</code>). Missing is <code class="inline">grant_missing</code>. When a company is created or updated, you can list those events or get a signed webhook. After a tenant sync, <code class="inline">GET /tenants/{id}/connections/events?kind=company.updated</code> (also created). Optional signed webhook. Grant is the connection (<code class="inline">psa.company.events</code>). Missing is <code class="inline">grant_missing</code>. You can close a ticket once they accept the connection. Auto-close when a finding is fixed is a separate switch. Time takes hours and a required member. The member is the picker <code class="inline">id</code> from <code class="inline">GET /tenants/{tenant_id}/members</code>. Board, queue, status, and priority on create and update take ids from the lists for that stack. Autotask lists queues, statuses, and priorities. ConnectWise and Halo list boards, statuses, and priorities. Syncro lists statuses and priorities. SuperOps lists statuses through <code class="inline">GET /tenants/{tenant_id}/ticket-statuses</code>. SuperOps does not list boards or priorities. An unknown id returns 422.</p>
+    <div class="fields">
+      <button type="button" data-goto="ref-tickets" data-copy="curl -s &quot;$BITLYNC_BASE/tenants/sandbox-mainstreet/tickets&quot; -H &quot;X-API-Key: $BITLYNC_KEY&quot;">source</button>
+      <button type="button" data-goto="ref-tickets" data-copy="{&quot;source&quot;:&quot;psa&quot;,&quot;source_id&quot;:&quot;…&quot;,&quot;summary&quot;:&quot;…&quot;,&quot;status&quot;:&quot;in_progress&quot;,&quot;priority&quot;:&quot;medium&quot;,&quot;synced_at&quot;:&quot;…&quot;,&quot;raw&quot;:{}}">source_id</button>
+      <button type="button" data-goto="ref-tickets" data-copy="{&quot;summary&quot;:&quot;Printer offline&quot;,&quot;dry_run&quot;:true,&quot;idempotency_key&quot;:&quot;ticket-1&quot;}">summary</button>
+      <button type="button" data-goto="ref-tickets" data-copy="{&quot;status&quot;:&quot;in_progress&quot;,&quot;source&quot;:&quot;psa&quot;,&quot;raw&quot;:{}}">status</button>
+      <button type="button" data-goto="ref-tickets" data-copy="{&quot;priority&quot;:&quot;medium&quot;}">priority</button>
+      <button type="button" data-goto="ref-tickets" data-copy="{&quot;synced_at&quot;:&quot;…&quot;,&quot;raw&quot;:{}}">synced_at</button>
+      <button type="button" data-goto="ref-tickets" data-copy="{&quot;raw&quot;:{}}">raw</button>
+    </div>
+  </article>
+  <h2>List tickets</h2>
+  <div class="code">
+    <div class="hd"><b>GET tickets</b><button class="copy" type="button" data-copy="curl -s &quot;$BITLYNC_BASE/tenants/sandbox-mainstreet/tickets&quot; \
+  -H &quot;X-API-Key: $BITLYNC_KEY&quot;">Copy</button></div>
+    <pre>curl -s &quot;$BITLYNC_BASE/tenants/sandbox-mainstreet/tickets&quot; \
+  -H &quot;X-API-Key: $BITLYNC_KEY&quot;</pre>
+  </div>
+  <div class="callout">
+    <p class="note" style="margin:0">Where your stack differs, see <a href="/psa-differences/">PSA differences</a>.</p>
+  </div>
+  <p class="note">Route notes stay on <a href="/reference/#docs-ticket">Reference</a>. Writes are on <a href="/concepts/writes/">Writes</a>.</p>
+      <div class="btn-row" style="margin:36px 0 0">
+        <a class="btn" href="/quickstart/">Quickstart</a>
+        <a class="btn" href="/reference/">Reference</a>
+      </div>
+    </div>
+    <aside class="docs-rail" id="docsRail" aria-label="Code examples" hidden></aside>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Bitlync · stealth · private beta</span>
+    <span><a href="https://www.bitlync.com/">www.bitlync.com</a></span>
+  </div>
+</footer>
+<script src="/docs.js"></script>
+</body>
+</html>
