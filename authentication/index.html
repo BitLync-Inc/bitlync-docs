@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="index,follow"/>
+<title>Authentication · Bitlync docs</title>
+<meta name="description" content="Send the key as X-API-Key."/>
+<link rel="canonical" href="https://docs.bitlync.com/authentication/"/>
+<meta property="og:title" content="Authentication · Bitlync docs"/>
+<meta property="og:description" content="Send the key as X-API-Key."/>
+<meta property="og:url" content="https://docs.bitlync.com/authentication/"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/styles.css"/>
+</head>
+<body class="docs">
+<a class="skip" href="#docs-main">Skip to content</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="https://www.bitlync.com/"><svg class="mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M4.5 7.2C12 7.2 15.2 16 22.4 16"/><path d="M4.5 11.6C11.2 11.6 15 16 22.4 16"/><path d="M4.5 16C12 16 16 16 22.4 16"/><path d="M4.5 20.4C11.2 20.4 15 16 22.4 16"/><path d="M4.5 24.8C12 24.8 15.2 16 22.4 16"/></g><circle cx="24.3" cy="16" r="1.25" fill="currentColor"/></svg> bitlync</a>
+    <a class="docs-chip" href="/">Docs</a>
+  </div>
+</header>
+<main>
+<div class="page on" id="page-docs">
+  <div class="wrap docs-shell">
+    <nav class="docs-tree" id="docs-nav" aria-label="Docs">
+      <p>Docs</p>
+      <p class="docs-grp">Get started</p>
+      <a href="/">Overview</a>
+      <a href="/quickstart/">Quickstart</a>
+      <p class="docs-grp">Authentication</p>
+      <a href="/authentication/" class="on">API keys</a>
+      <p class="docs-grp">Core objects</p>
+      <a href="/tickets/">Tickets</a>
+      <a href="/companies/">Companies and contacts</a>
+      <a href="/members-and-time/">Members and time</a>
+      <a href="/devices/">Devices</a>
+      <a href="/projects/">Projects</a>
+      <a href="/agreements/">Agreements</a>
+      <p class="docs-grp">Billing and holds</p>
+      <a href="/billing/">Quantities</a>
+      <a href="/billing/holds/">Holds and review</a>
+      <p class="docs-grp">Webhooks</p>
+      <a href="/concepts/webhooks/">Webhooks</a>
+      <a href="/concepts/delivery/">Delivery</a>
+      <p class="docs-grp">Connect</p>
+      <a href="/quickstart/connect-checklist/">Connect checklist</a>
+      <a href="/concepts/msp-permissions/">MSP permissions</a>
+      <a href="/alerts/">Alerts setup</a>
+      <p class="docs-grp">Errors</p>
+      <a href="/concepts/errors/">Error codes</a>
+      <p class="docs-grp">PSA differences</p>
+      <a href="/psa-differences/">What differs by stack</a>
+      <a href="/psa-differences/#coverage">Coverage</a>
+      <p class="docs-grp">Reference</p>
+      <a href="/reference/">Routes and OpenAPI</a>
+      <a href="/migrations/">Migrations</a>
+      <a href="/concepts/rate-limits/">Rate limits</a>
+    </nav>
+    <div class="docs-main" id="docs-main">
+  <div class="docs-hero">
+    <p class="kicker">Authentication</p>
+    <h1>API keys.</h1>
+    <p class="lede">Send the key as <code class="inline">X-API-Key</code>.</p>
+  </div>
+<p class="note">Send the key as <code class="inline">X-API-Key</code>. Host is <code class="inline">bitlync-sandbox-demo.onrender.com</code>.</p>
+<div class="code">
+    <div class="hd"><b>auth</b><button class="copy" type="button" data-copy="X-API-Key: blk_b27562d334f68281b783571dd8aa2522f2dddb273fd30311">Copy</button></div>
+    <pre>X-API-Key: blk_b27562d334f68281b783571dd8aa2522f2dddb273fd30311
+
+tenant_id: sandbox-mainstreet
+# or sandbox-northline</pre>
+  </div>
+<p class="note">ISVs start with a key that looks like <code class="inline">blk_…</code> and header <code class="inline">X-API-Key</code>. MSP credentials are entered on Bitlync, not in your frontend.</p>
+<p class="note">Console login is passwordless: a magic link, or Sign in with Microsoft. Both use the same session cookie. The email must already be seated or invited. The machine API uses <code class="inline">X-API-Key</code>, separate from that session.</p>
+<p class="note">Your product sends <code class="inline">X-API-Key</code>. It does not send the MSP’s PSA or RMM secret.</p>
+<div class="code">
+    <div class="hd"><b>ISV auth header</b><button class="copy" type="button" data-copy="X-API-Key: blk_…">Copy</button></div>
+    <pre>X-API-Key: blk_…
+
+# MSP keys are not in this header.
+# They sit in the per-tenant vault.</pre>
+  </div>
+<p class="note">Machine API auth is <code class="inline">X-API-Key</code>. Console login is a magic link or Sign in with Microsoft, for an email that is already seated or invited.</p>
+  <p class="note">401 <code class="inline">authentication_failed</code>. The API key is missing, expired, revoked, or unknown.</p>
+  <p class="note">403 <code class="inline">tenant_access_denied</code>. The key is valid but is not allowed for this tenant.</p>
+  <p class="note">The console Activity page returns 401 when opened with an API key. Sign in to the console to open it.</p>
+  <p class="note">More on the vault: <a href="/concepts/credential-vault/">Credential vault</a>. Error codes: <a href="/concepts/errors/">Errors</a>.</p>
+      <div class="btn-row" style="margin:36px 0 0">
+        <a class="btn" href="/quickstart/">Quickstart</a>
+        <a class="btn" href="/reference/">Reference</a>
+      </div>
+    </div>
+    <aside class="docs-rail" id="docsRail" aria-label="Code examples" hidden></aside>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Bitlync · stealth · private beta</span>
+    <span><a href="https://www.bitlync.com/">www.bitlync.com</a></span>
+  </div>
+</footer>
+<script src="/docs.js"></script>
+</body>
+</html>
