@@ -529,3 +529,10 @@ body.docs footer{border-top-color:var(--dline);color:var(--dmute)}
 .docs-chip{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--acid);margin:0}
 .bar .docs-chip{padding:4px 0}
 footer a:hover{color:var(--dtext)}
+
+.err-wrap{overflow-x:visible}
+.err-table{min-width:0;width:100%}
+.err-table td,.err-table th{white-space:normal;vertical-align:top}
+.err-table td:nth-child(2) code{word-break:break-word}
+
+code.inline{overflow-wrap:anywhere}

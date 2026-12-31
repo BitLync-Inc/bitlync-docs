@@ -136,4 +136,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    code = main()
+    if code:
+        raise SystemExit(code)
+    import subprocess
+    raise SystemExit(subprocess.call([sys.executable, str(Path(__file__).resolve().parent / "check_error_codes.py")]))

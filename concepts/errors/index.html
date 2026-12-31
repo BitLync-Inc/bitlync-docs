@@ -69,7 +69,67 @@
   </div>
 <p class="note">Branch on the stable <code class="inline">code</code>.</p>
   <p class="lbl">Mechanism</p>
-  <p class="note">Common codes: 401 <code class="inline">auth</code>, 403 <code class="inline">tenant</code>, 404 unknown tenant, 409 <code class="inline">routing_msp_owned</code>, 422 <code class="inline">validation</code> (and <code class="inline">request_invalid</code> on a bad sandbox reset), 429 plus <code class="inline">Retry-After</code>, 501 <code class="inline">unsupported</code>, 500 <code class="inline">internal_error</code>.</p>
+  <p class="note">Branch on the stable <code class="inline">code</code>. The table lists the public error codes, with the HTTP status and a short meaning.</p>
+  <!-- error-codes:start -->
+  <div class="cov-wrap err-wrap">
+  <table class="cov err-table">
+    <thead><tr><th scope="col">HTTP</th><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>422</code></td><td><code>agreement_header_not_supported</code></td><td>The call asked to create an agreement. Bitlync does not create agreements.</td></tr>
+      <tr><td><code>422</code></td><td><code>agreement_line_action_not_allowed</code></td><td>Billing writes only change the quantity on an existing line the MSP matched. Creating, replacing, or ending a line is refused.</td></tr>
+      <tr><td><code>409</code></td><td><code>agreement_line_already_matched</code></td><td>Another app already matched this billing line or product on this tenant.</td></tr>
+      <tr><td><code>403</code></td><td><code>agreement_line_not_owned</code></td><td>Only the app that matched this billing line can update or release it.</td></tr>
+      <tr><td><code>409</code></td><td><code>agreement_line_unmapped</code></td><td>The product has no mapped billing line, so the billing write was refused.</td></tr>
+      <tr><td><code>422</code></td><td><code>agreement_requires_existing</code></td><td>The write needs an agreement that already exists on this tenant.</td></tr>
+      <tr><td><code>401</code></td><td><code>authentication_failed</code></td><td>The API key is missing, expired, revoked, or unknown.</td></tr>
+      <tr><td><code>422</code></td><td><code>autotask_udf_missing_create_in_autotask</code></td><td>The Autotask company field is missing or inactive. The MSP creates it in Autotask first.</td></tr>
+      <tr><td><code>400</code></td><td><code>bad_request</code></td><td>The request was rejected as HTTP 400. Fix the request body and try again.</td></tr>
+      <tr><td><code>409</code></td><td><code>billing_line_not_writable</code></td><td>The matched billing line cannot take a quantity right now. The reason field says why.</td></tr>
+      <tr><td><code>422</code></td><td><code>billing_service_unknown</code></td><td>The service is not in your billing services catalog.</td></tr>
+      <tr><td><code>403</code></td><td><code>company_create_not_supported</code></td><td>Bitlync does not create companies in your stack. The MSP creates the company, then you match it.</td></tr>
+      <tr><td><code>422</code></td><td><code>company_field_ambiguous</code></td><td>More than one custom field matches the Contract Link field. The MSP leaves one match.</td></tr>
+      <tr><td><code>422</code></td><td><code>company_field_id_unsupported</code></td><td>The contract-link field id cannot be stored, so nothing was written.</td></tr>
+      <tr><td><code>422</code></td><td><code>company_field_label_too_long</code></td><td>The saved custom-field label is longer than the ConnectWise caption limit, so the field was not created.</td></tr>
+      <tr><td><code>422</code></td><td><code>company_field_missing</code></td><td>The stored custom-field id is not on the company fields.</td></tr>
+      <tr><td><code>422</code></td><td><code>company_field_not_allowed</code></td><td>The write named a custom field other than the stored Contract Link field.</td></tr>
+      <tr><td><code>422</code></td><td><code>company_field_not_provisioned</code></td><td>No Contract Link field is stored for this tenant. Create or reuse it first.</td></tr>
+      <tr><td><code>422</code></td><td><code>company_field_tab_missing</code></td><td>The Halo tab for the Bitlync field does not exist. Bitlync does not create the tab.</td></tr>
+      <tr><td><code>422</code></td><td><code>company_field_type_refused</code></td><td>The custom field exists, but its type cannot take this write.</td></tr>
+      <tr><td><code>422</code></td><td><code>company_inactive</code></td><td>The company exists but is inactive, so it was not written.</td></tr>
+      <tr><td><code>422</code></td><td><code>company_match_ambiguous</code></td><td>More than one company match exists, so Bitlync did not create or match a company.</td></tr>
+      <tr><td><code>409</code></td><td><code>config_conflict</code></td><td>Another save of this configuration landed at the same time. Reload and save again.</td></tr>
+      <tr><td><code>422</code></td><td><code>distributor_required</code></td><td>A distributor company create needs a connected distributor.</td></tr>
+      <tr><td><code>409</code></td><td><code>feature_off</code></td><td>The feature for this call is off for this MSP. Nothing was sent to the stack.</td></tr>
+      <tr><td><code>403</code></td><td><code>grant_missing</code></td><td>The MSP has not granted the named permission on this tenant.</td></tr>
+      <tr><td><code>410</code></td><td><code>grant_revoked</code></td><td>The MSP revoked this grant. Stop calling this tenant until a new grant is given.</td></tr>
+      <tr><td><code>409</code></td><td><code>hand_edit_kept</code></td><td>The field holds a value Bitlync did not write, so nothing was sent.</td></tr>
+      <tr><td><code>409</code></td><td><code>idempotency_key_reused</code></td><td>This idempotency key already wrote a different billing quantity. Use a new key for a new quantity.</td></tr>
+      <tr><td><code>422</code></td><td><code>project_company_cannot_update</code></td><td>The project company cannot be changed by this write.</td></tr>
+      <tr><td><code>422</code></td><td><code>project_header_not_supported</code></td><td>The call asked to create a project. Bitlync writes only on a project that already exists.</td></tr>
+      <tr><td><code>422</code></td><td><code>project_not_writable</code></td><td>This project type does not take the write.</td></tr>
+      <tr><td><code>422</code></td><td><code>project_requires_existing</code></td><td>The write needs a project that already exists on this tenant.</td></tr>
+      <tr><td><code>422</code></td><td><code>psa_company_create_refused</code></td><td>The grant is present, but policy refused creating a company in your stack.</td></tr>
+      <tr><td><code>422</code></td><td><code>psa_company_field_create_refused</code></td><td>The grant is present, but creating the custom field is not enabled on this connection.</td></tr>
+      <tr><td><code>422</code></td><td><code>psa_company_update_refused</code></td><td>The grant is present, but the company custom-field write is not enabled on this connection.</td></tr>
+      <tr><td><code>409</code></td><td><code>quantity_sync_off</code></td><td>Quantity sync is off for this MSP, so the billing line was not changed.</td></tr>
+      <tr><td><code>429</code></td><td><code>rate_limited</code></td><td>The key went over its request limit. Retry after the Retry-After seconds.</td></tr>
+      <tr><td><code>503</code></td><td><code>rate_window_unavailable</code></td><td>The request limit could not be counted. Retry after the Retry-After seconds.</td></tr>
+      <tr><td><code>422</code></td><td><code>request_invalid</code></td><td>The JSON parsed, but a field or query value is not valid.</td></tr>
+      <tr><td><code>422</code></td><td><code>required_feature_unconfirmed</code></td><td>A feature marked Required was turned off without confirming the warning. Nothing changed.</td></tr>
+      <tr><td><code>409</code></td><td><code>routing_msp_owned</code></td><td>The MSP sets alert routing in Connect. Nothing was saved.</td></tr>
+      <tr><td><code>409</code></td><td><code>scope_narrowed</code></td><td>The MSP turned this permission off and kept the grant.</td></tr>
+      <tr><td><code>409</code></td><td><code>scope_parked</code></td><td>The MSP meant to grant this write, but the permission was missing in the stack.</td></tr>
+      <tr><td><code>422</code></td><td><code>status_unmapped</code></td><td>The ticket status is not mapped on this connection.</td></tr>
+      <tr><td><code>403</code></td><td><code>tenant_access_denied</code></td><td>The key is valid but is not allowed for this tenant.</td></tr>
+      <tr><td><code>409</code></td><td><code>ticket_not_linked</code></td><td>This app has no link to that ticket, so the ticket write was refused.</td></tr>
+      <tr><td><code>404</code></td><td><code>unknown_resource</code></td><td>The tenant or resource does not exist.</td></tr>
+      <tr><td><code>501</code></td><td><code>unsupported_capability</code></td><td>The connected stack cannot perform this operation.</td></tr>
+      <tr><td><code>502</code></td><td><code>upstream_auth_failure</code></td><td>The stack rejected Bitlync&#x27;s call for this connection.</td></tr>
+      <tr><td><code>409</code></td><td><code>write_in_flight</code></td><td>A write with this idempotency key is still in flight. Retry with the same key.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <!-- error-codes:end -->
   <p class="lbl">What the caller sees</p>
   <p class="note">The body is <code class="inline">code</code>, <code class="inline">message</code>, and <code class="inline">doc_url</code>. <code class="inline">details</code> is optional.</p>
     <div class="code">

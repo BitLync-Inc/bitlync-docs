@@ -1,0 +1,269 @@
+{
+  "source": "bitlync-core api/dx/error_catalog.py build_error_catalog()",
+  "core_commit": "ad7b1c21",
+  "public_export_note": "Public docs list the catalog codes that remain after the public OpenAPI export drops sandbox_reset_disabled.",
+  "excluded": [
+    {
+      "code": "sandbox_reset_disabled",
+      "http_status": 403,
+      "reason": "The public OpenAPI export drops POST /sandbox/reset, and this code exists only for that route."
+    }
+  ],
+  "errors": [
+    {
+      "code": "agreement_header_not_supported",
+      "http_status": 422,
+      "meaning": "The call asked to create an agreement. Bitlync does not create agreements."
+    },
+    {
+      "code": "agreement_line_action_not_allowed",
+      "http_status": 422,
+      "meaning": "Billing writes only change the quantity on an existing line the MSP matched. Creating, replacing, or ending a line is refused."
+    },
+    {
+      "code": "agreement_line_already_matched",
+      "http_status": 409,
+      "meaning": "Another app already matched this billing line or product on this tenant."
+    },
+    {
+      "code": "agreement_line_not_owned",
+      "http_status": 403,
+      "meaning": "Only the app that matched this billing line can update or release it."
+    },
+    {
+      "code": "agreement_line_unmapped",
+      "http_status": 409,
+      "meaning": "The product has no mapped billing line, so the billing write was refused."
+    },
+    {
+      "code": "agreement_requires_existing",
+      "http_status": 422,
+      "meaning": "The write needs an agreement that already exists on this tenant."
+    },
+    {
+      "code": "authentication_failed",
+      "http_status": 401,
+      "meaning": "The API key is missing, expired, revoked, or unknown."
+    },
+    {
+      "code": "autotask_udf_missing_create_in_autotask",
+      "http_status": 422,
+      "meaning": "The Autotask company field is missing or inactive. The MSP creates it in Autotask first."
+    },
+    {
+      "code": "bad_request",
+      "http_status": 400,
+      "meaning": "The request was rejected as HTTP 400. Fix the request body and try again."
+    },
+    {
+      "code": "billing_line_not_writable",
+      "http_status": 409,
+      "meaning": "The matched billing line cannot take a quantity right now. The reason field says why."
+    },
+    {
+      "code": "billing_service_unknown",
+      "http_status": 422,
+      "meaning": "The service is not in your billing services catalog."
+    },
+    {
+      "code": "company_create_not_supported",
+      "http_status": 403,
+      "meaning": "Bitlync does not create companies in your stack. The MSP creates the company, then you match it."
+    },
+    {
+      "code": "company_field_ambiguous",
+      "http_status": 422,
+      "meaning": "More than one custom field matches the Contract Link field. The MSP leaves one match."
+    },
+    {
+      "code": "company_field_id_unsupported",
+      "http_status": 422,
+      "meaning": "The contract-link field id cannot be stored, so nothing was written."
+    },
+    {
+      "code": "company_field_label_too_long",
+      "http_status": 422,
+      "meaning": "The saved custom-field label is longer than the ConnectWise caption limit, so the field was not created."
+    },
+    {
+      "code": "company_field_missing",
+      "http_status": 422,
+      "meaning": "The stored custom-field id is not on the company fields."
+    },
+    {
+      "code": "company_field_not_allowed",
+      "http_status": 422,
+      "meaning": "The write named a custom field other than the stored Contract Link field."
+    },
+    {
+      "code": "company_field_not_provisioned",
+      "http_status": 422,
+      "meaning": "No Contract Link field is stored for this tenant. Create or reuse it first."
+    },
+    {
+      "code": "company_field_tab_missing",
+      "http_status": 422,
+      "meaning": "The Halo tab for the Bitlync field does not exist. Bitlync does not create the tab."
+    },
+    {
+      "code": "company_field_type_refused",
+      "http_status": 422,
+      "meaning": "The custom field exists, but its type cannot take this write."
+    },
+    {
+      "code": "company_inactive",
+      "http_status": 422,
+      "meaning": "The company exists but is inactive, so it was not written."
+    },
+    {
+      "code": "company_match_ambiguous",
+      "http_status": 422,
+      "meaning": "More than one company match exists, so Bitlync did not create or match a company."
+    },
+    {
+      "code": "config_conflict",
+      "http_status": 409,
+      "meaning": "Another save of this configuration landed at the same time. Reload and save again."
+    },
+    {
+      "code": "distributor_required",
+      "http_status": 422,
+      "meaning": "A distributor company create needs a connected distributor."
+    },
+    {
+      "code": "feature_off",
+      "http_status": 409,
+      "meaning": "The feature for this call is off for this MSP. Nothing was sent to the stack."
+    },
+    {
+      "code": "grant_missing",
+      "http_status": 403,
+      "meaning": "The MSP has not granted the named permission on this tenant."
+    },
+    {
+      "code": "grant_revoked",
+      "http_status": 410,
+      "meaning": "The MSP revoked this grant. Stop calling this tenant until a new grant is given."
+    },
+    {
+      "code": "hand_edit_kept",
+      "http_status": 409,
+      "meaning": "The field holds a value Bitlync did not write, so nothing was sent."
+    },
+    {
+      "code": "idempotency_key_reused",
+      "http_status": 409,
+      "meaning": "This idempotency key already wrote a different billing quantity. Use a new key for a new quantity."
+    },
+    {
+      "code": "project_company_cannot_update",
+      "http_status": 422,
+      "meaning": "The project company cannot be changed by this write."
+    },
+    {
+      "code": "project_header_not_supported",
+      "http_status": 422,
+      "meaning": "The call asked to create a project. Bitlync writes only on a project that already exists."
+    },
+    {
+      "code": "project_not_writable",
+      "http_status": 422,
+      "meaning": "This project type does not take the write."
+    },
+    {
+      "code": "project_requires_existing",
+      "http_status": 422,
+      "meaning": "The write needs a project that already exists on this tenant."
+    },
+    {
+      "code": "psa_company_create_refused",
+      "http_status": 422,
+      "meaning": "The grant is present, but policy refused creating a company in your stack."
+    },
+    {
+      "code": "psa_company_field_create_refused",
+      "http_status": 422,
+      "meaning": "The grant is present, but creating the custom field is not enabled on this connection."
+    },
+    {
+      "code": "psa_company_update_refused",
+      "http_status": 422,
+      "meaning": "The grant is present, but the company custom-field write is not enabled on this connection."
+    },
+    {
+      "code": "quantity_sync_off",
+      "http_status": 409,
+      "meaning": "Quantity sync is off for this MSP, so the billing line was not changed."
+    },
+    {
+      "code": "rate_limited",
+      "http_status": 429,
+      "meaning": "The key went over its request limit. Retry after the Retry-After seconds."
+    },
+    {
+      "code": "rate_window_unavailable",
+      "http_status": 503,
+      "meaning": "The request limit could not be counted. Retry after the Retry-After seconds."
+    },
+    {
+      "code": "request_invalid",
+      "http_status": 422,
+      "meaning": "The JSON parsed, but a field or query value is not valid."
+    },
+    {
+      "code": "required_feature_unconfirmed",
+      "http_status": 422,
+      "meaning": "A feature marked Required was turned off without confirming the warning. Nothing changed."
+    },
+    {
+      "code": "routing_msp_owned",
+      "http_status": 409,
+      "meaning": "The MSP sets alert routing in Connect. Nothing was saved."
+    },
+    {
+      "code": "scope_narrowed",
+      "http_status": 409,
+      "meaning": "The MSP turned this permission off and kept the grant."
+    },
+    {
+      "code": "scope_parked",
+      "http_status": 409,
+      "meaning": "The MSP meant to grant this write, but the permission was missing in the stack."
+    },
+    {
+      "code": "status_unmapped",
+      "http_status": 422,
+      "meaning": "The ticket status is not mapped on this connection."
+    },
+    {
+      "code": "tenant_access_denied",
+      "http_status": 403,
+      "meaning": "The key is valid but is not allowed for this tenant."
+    },
+    {
+      "code": "ticket_not_linked",
+      "http_status": 409,
+      "meaning": "This app has no link to that ticket, so the ticket write was refused."
+    },
+    {
+      "code": "unknown_resource",
+      "http_status": 404,
+      "meaning": "The tenant or resource does not exist."
+    },
+    {
+      "code": "unsupported_capability",
+      "http_status": 501,
+      "meaning": "The connected stack cannot perform this operation."
+    },
+    {
+      "code": "upstream_auth_failure",
+      "http_status": 502,
+      "meaning": "The stack rejected Bitlync's call for this connection."
+    },
+    {
+      "code": "write_in_flight",
+      "http_status": 409,
+      "meaning": "A write with this idempotency key is still in flight. Retry with the same key."
+    }
+  ]
+}
