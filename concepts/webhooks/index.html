@@ -88,7 +88,7 @@
   </div>
 
   <p class="lbl">Secret</p>
-  <p class="note">The response returns <code class="inline">secret</code> <strong>once</strong>. Store it. Docs examples show <code class="inline">whsec_…</code>. Store the real secret outside logs.</p>
+  <p class="note">The response returns <code class="inline">secret</code> <strong>once</strong>. Store it. The secret starts with <code class="inline">whs_</code>. Store the real secret outside logs.</p>
 
   <p class="lbl">HMAC</p>
   <p class="note">Header <code class="inline">Bitlync-Signature: t=&lt;unix&gt;,v1=&lt;hex&gt;</code> over <code class="inline">{t}.{body}</code> (HMAC-SHA256 with the secret).</p>
