@@ -141,7 +141,7 @@
 
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">6. Boards / statuses / priorities (ticket writes)</h3>
   <ul class="note" style="padding-left:1.2em">
-    <li>Confirm Bitlync can list the routing ids for that stack. Autotask lists queues, statuses, and priorities. ConnectWise and Halo list boards, statuses, and priorities. Syncro lists statuses and priorities. SuperOps does not list boards, statuses, or priorities</li>
+    <li>Confirm Bitlync can list the routing ids for that stack. Autotask lists queues, statuses, and priorities. ConnectWise and Halo list boards, statuses, and priorities. Syncro lists statuses and priorities. SuperOps lists statuses through <code class="inline">GET /tenants/{tenant_id}/ticket-statuses</code>. SuperOps does not list boards or priorities</li>
     <li>Use those when opening or updating tickets so writes land on a board/status the MSP recognizes</li>
     <li>Ticket create / update / note / close / time: preview with <code class="inline">dry_run</code>, then commit</li>
   </ul>

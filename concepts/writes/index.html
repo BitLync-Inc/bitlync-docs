@@ -91,7 +91,7 @@
   <p class="note">Closing is the MSP's call. On Configure, under Ticketing, the MSP turns on "Allow closing tickets with a resolution" for that connection; it is off by default. On, a <code class="inline">close_with_resolution</code> write closes the ticket in your stack with the resolution note. Off, the resolution lands as a note and the ticket stays open.</p>
   <p class="note"><code class="inline">GET /tenants/{tenant_id}/agreements</code> returns agreements for Autotask, ConnectWise, Halo, SuperOps, and Syncro. Billing line items are returned where that stack has them. The MSP matches each service to an existing billing line. You send an absolute quantity with <code class="inline">POST /tenants/{tenant_id}/billing/quantities</code>. Quantity 0 stops billing. A write happens when you send it, on the cadence you set for that service (<code class="inline">daily</code> or <code class="inline">monthly</code>). Ending a line is refused: <code class="inline">action</code> <code class="inline">end</code> returns 422 <code class="inline">agreement_line_action_not_allowed</code>. Bitlync never creates agreements or billing lines. Autotask billing quantity writes change the quantity only, on an existing contract service on an existing contract, and the effective date must be today (UTC). Syncro billing quantity writes change the quantity only, on an existing manual Syncro schedule line. Auto-counted Syncro lines are read-only, and the Syncro response for the line returns only the line id and quantity. Request and response examples are on <a href="/what-we-write/">What we write</a>. Billing services start from a price-list import or a hand entry, and imported rows are reviewed before they publish. Alert setup and routing are on <a href="/alerts/">Alerts</a>.</p>
   <p class="note">Autotask reads projects. ConnectWise and Halo read projects and write on an existing project. SuperOps and Syncro do not list projects.</p>
-  <p class="note"><code class="inline">GET /tenants/{tenant_id}/ticket-boards</code> returns board ids for ConnectWise and Halo. Autotask uses <code class="inline">GET /tenants/{tenant_id}/ticket-queues</code> for queues. <code class="inline">GET /tenants/{tenant_id}/ticket-statuses</code> and <code class="inline">ticket-priorities</code> return ids for Autotask, ConnectWise, Halo, and Syncro. Syncro does not list boards. SuperOps does not list boards, statuses, or priorities. Ticket create and update take those ids. An unknown id returns 422.</p>
+  <p class="note"><code class="inline">GET /tenants/{tenant_id}/ticket-boards</code> returns board ids for ConnectWise and Halo. Autotask uses <code class="inline">GET /tenants/{tenant_id}/ticket-queues</code> for queues. <code class="inline">GET /tenants/{tenant_id}/ticket-statuses</code> returns ids for Autotask, ConnectWise, Halo, SuperOps, and Syncro. <code class="inline">ticket-priorities</code> returns ids for Autotask, ConnectWise, Halo, and Syncro. Syncro does not list boards. SuperOps does not list boards or priorities. Ticket create and update take those ids. An unknown id returns 422.</p>
   <p class="note"><code class="inline">GET</code> contacts to list and match. An exact PSA company name fills Match. An ambiguous name stays Needs match. Each row is Match, company import from PSA, or Skip. Company import creates the customer in the ISV. PSA company create is not supported: companies are created by the MSP, and <code class="inline">POST /tenants/{tenant_id}/companies</code> to the PSA returns 403 <code class="inline">company_create_not_supported</code>. Pax8 matches a company it already has, then creates the rest.</p>
   <p class="note">The MSP can approve or dismiss a mapped billing line item. Approve updates the quantity on the matched line of an existing agreement. Dismiss does not change the agreement. Billing line writes are on Autotask, ConnectWise, Halo, and Syncro. SuperOps does not write billing lines.</p>
   <p class="note"><a href="/what-we-write/">What we write</a> lists the write paths and the error codes.</p>
@@ -100,14 +100,14 @@
   <p class="lbl">Mechanism</p>
   <p class="note">A bad field fails on the request you sent. It does not create a ticket.</p>
   <p class="lbl">What the caller sees</p>
-  <p class="note">HTTP 422. Branch on stable <code class="inline">code</code> <code class="inline">validation</code>.</p>
+  <p class="note">HTTP 422. Branch on stable <code class="inline">code</code> <code class="inline">request_invalid</code>.</p>
     <div class="code">
-    <div class="hd"><b>422 on your request</b><button class="copy" type="button" data-copy="{&quot;status&quot;:422,&quot;code&quot;:&quot;validation&quot;}">Copy</button></div>
+    <div class="hd"><b>422 on your request</b><button class="copy" type="button" data-copy="{&quot;status&quot;:422,&quot;code&quot;:&quot;request_invalid&quot;}">Copy</button></div>
     <pre>HTTP 422
 
 {
   "status": 422,
-  "code": "validation"
+  "code": "request_invalid"
 }</pre>
   </div>
   <p class="note">A bad field returns 422 before a ticket is created.</p>

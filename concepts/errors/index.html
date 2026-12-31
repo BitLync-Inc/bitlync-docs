@@ -134,18 +134,18 @@
   <p class="note">The body is <code class="inline">code</code>, <code class="inline">message</code>, and <code class="inline">doc_url</code>. <code class="inline">details</code> is optional.</p>
     <div class="code">
     <div class="hd"><b>error body</b><button class="copy" type="button" data-copy="{
-  &quot;code&quot;: &quot;validation&quot;,
-  &quot;message&quot;: &quot;The request did not validate.&quot;,
+  &quot;code&quot;: &quot;request_invalid&quot;,
+  &quot;message&quot;: &quot;charge_id is required&quot;,
   &quot;doc_url&quot;: &quot;https://docs.bitlync.com/concepts/errors/&quot;
 }">Copy</button></div>
     <pre>HTTP 422
 {
-  "code": "validation",
-  "message": "The request did not validate.",
+  "code": "request_invalid",
+  "message": "charge_id is required",
   "doc_url": "https://docs.bitlync.com/concepts/errors/"
 }</pre>
   </div>
-  <p class="note">500 is <code class="inline">internal_error</code>. 501 is <code class="inline">unsupported</code>.</p>
+  <p class="note">500 is <code class="inline">internal_error</code>. 501 is <code class="inline">unsupported_capability</code>.</p>
   <p class="note">422 <code class="inline">autotask_udf_missing_create_in_autotask</code>: you tried to write to an Autotask field that is missing or inactive. The MSP creates the field in Autotask first, then you retry.</p>
   <p class="note">422 <code class="inline">company_field_type_refused</code>: the Autotask field is not a writable text or URL field. This includes picklist, number, date, boolean, reference, and read-only fields. Use a writable text or URL field.</p>
   <p class="note">409 <code class="inline">hand_edit_kept</code>: the Autotask field contains a different value that Bitlync did not write. Autotask ignores <code class="inline">overwrite_hand_edit</code>. The MSP clears the field in Autotask, then you retry.</p>
