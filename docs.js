@@ -134,4 +134,22 @@
     else if(mq.addListener) mq.addListener(syncMenu);
     syncMenu();
   }
+
+  var coverageLink=document.querySelector('.docs-tree a[href="/psa-differences/#coverage"]');
+  var differencesLink=document.querySelector('.docs-tree a[href="/psa-differences/"]');
+  if(coverageLink && differencesLink && location.pathname.replace(/\/index\.html$/,'/').replace(/\/+$/,'')==='/psa-differences'){
+    function syncPsaNav(){
+      var atCoverage=location.hash==='#coverage';
+      [[coverageLink,atCoverage],[differencesLink,!atCoverage]].forEach(function(pair){
+        var link=pair[0], current=pair[1];
+        link.classList.toggle('on',current);
+        if(current) link.setAttribute('aria-current',link===coverageLink?'location':'page');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('hashchange',syncPsaNav);
+    window.addEventListener('popstate',syncPsaNav);
+    window.addEventListener('pageshow',syncPsaNav);
+    syncPsaNav();
+  }
 })();
