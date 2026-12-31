@@ -17,7 +17,7 @@ The job: they already wrote vendor clients. They change those calls to Bitlync. 
 - Reads first. Then writes. Webhooks only if they already exist in product.
 - Keep the old vendor clients until Bitlync matches in their environment.
 - Use `dry_run` as the shadow pass on writes. Compare shape, do not cut over on a preview.
-- Billing writes are quantity updates on lines the MSP matched. An unmatched company is Match, company import from PSA, or Skip.
+- Billing writes are quantity updates on lines the MSP matched. For Autotask, ConnectWise, and Halo, Bitlync matches customers automatically when the names identify one company. In the MSP portal under Mapping > Customers, the MSP can match remaining customers by hand. The Map companies screen in live Connect and company import are not currently available.
 - Update the quantity on an existing line the MSP matched on an existing agreement, with `POST /tenants/{tenant_id}/billing/quantities`. Quantity 0 stops billing. Ending a line is refused. Bitlync never creates agreements or lines. Public word is Agreement, not Contract. Site word for the line is Billing line item.
 - MSP pastes their own keys. Name a missing permission in the connect flow. Do not claim OAuth unless that vendor actually publishes a partner app.
 - No Rewst (or other vendor) screenshots in anything that ships.
@@ -35,7 +35,7 @@ The job: they already wrote vendor clients. They change those calls to Bitlync. 
 
 1. Confirm the connector is on the Connectors tile and the object is actually listed (Read, Write, or List).
 2. Run connect. The probe must name a missing permission before they take a support ticket.
-3. Customer map is ISV customer to PSA company: sure match auto-maps, leftover asks the MSP to create that company in the ISV, UNMAPPED is a human match. Ambiguous UNMAPPED is a human match.
+3. Customer map is ISV customer to PSA company: for Autotask, ConnectWise, and Halo, a sure match auto-maps. The MSP can match an unmatched customer by hand in the MSP portal under Mapping > Customers. Company import is not currently available.
 
 ## Phase 3 — Reads
 
