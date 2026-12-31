@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<script>
+(function () {
+  var target = '/concepts/errors/' + window.location.hash;
+  window.location.replace(target);
+  document.addEventListener('DOMContentLoaded', function () {
+    var link = document.getElementById('errors-link');
+    if (link) link.href = target;
+  });
+})();
+</script>
+<meta http-equiv="refresh" content="1; url=/concepts/errors/"/>
+<link rel="canonical" href="https://docs.bitlync.com/concepts/errors/"/>
+<title>Errors · Bitlync docs</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="/styles.css"/>
+</head>
+<body class="docs">
+<main>
+  <div class="wrap" style="padding:48px 0">
+    <p class="note">Error codes are on the <a id="errors-link" href="/concepts/errors/">Errors</a> page.</p>
+  </div>
+</main>
+</body>
+</html>
