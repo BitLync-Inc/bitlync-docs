@@ -1,6 +1,6 @@
 {
   "source": "bitlync-core api/dx/error_catalog.py build_error_catalog()",
-  "core_commit": "1e2cf6ef",
+  "core_commit": "924e9e5c",
   "public_export_note": "Public docs list the catalog codes that remain after the public OpenAPI export drops sandbox_reset_disabled.",
   "excluded": [
     {
@@ -153,7 +153,7 @@
     {
       "code": "feature_off",
       "http_status": 409,
-      "meaning": "The feature for this call is off for this MSP. Nothing was sent to the stack."
+      "meaning": "The feature for this call is off for this MSP. Nothing was sent to the stack. In the MSP portal, Access also returns this code when the MSP tries to turn on a permission for a feature the vendor does not offer."
     },
     {
       "code": "grant_missing",
@@ -289,6 +289,11 @@
       "code": "upstream_auth_failure",
       "http_status": 502,
       "meaning": "The stack rejected Bitlync's call for this connection."
+    },
+    {
+      "code": "vendor_settings_unavailable",
+      "http_status": 503,
+      "meaning": "We couldn't load this vendor's settings. Try again in a few minutes. The response includes Retry-After: 120."
     },
     {
       "code": "write_in_flight",

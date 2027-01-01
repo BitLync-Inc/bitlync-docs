@@ -103,7 +103,7 @@
       <tr id="config_conflict"><td><code>409</code></td><td><code>config_conflict</code></td><td>Another save of this configuration landed at the same time. Reload and save again.</td></tr>
       <tr id="distributor_required"><td><code>422</code></td><td><code>distributor_required</code></td><td>A distributor company create needs a connected distributor.</td></tr>
       <tr id="export_too_large"><td><code>413</code></td><td><code>export_too_large</code></td><td>The CSV export is over 10,000 rows. Use the paginated JSON endpoint instead.</td></tr>
-      <tr id="feature_off"><td><code>409</code></td><td><code>feature_off</code></td><td>The feature for this call is off for this MSP. Nothing was sent to the stack.</td></tr>
+      <tr id="feature_off"><td><code>409</code></td><td><code>feature_off</code></td><td>The feature for this call is off for this MSP. Nothing was sent to the stack. In the MSP portal, Access also returns this code when the MSP tries to turn on a permission for a feature the vendor does not offer.</td></tr>
       <tr id="grant_missing"><td><code>403</code></td><td><code>grant_missing</code></td><td>The MSP has not granted the named permission on this tenant.</td></tr>
       <tr id="grant_revoked"><td><code>410</code></td><td><code>grant_revoked</code></td><td>The MSP revoked this grant. Stop calling this tenant until a new grant is given.</td></tr>
       <tr id="hand_edit_kept"><td><code>409</code></td><td><code>hand_edit_kept</code></td><td>The field holds a value Bitlync did not write, so nothing was sent.</td></tr>
@@ -131,6 +131,7 @@
       <tr id="unknown_resource"><td><code>404</code></td><td><code>unknown_resource</code></td><td>The tenant or resource does not exist.</td></tr>
       <tr id="unsupported_capability"><td><code>501</code></td><td><code>unsupported_capability</code></td><td>The connected stack cannot perform this operation.</td></tr>
       <tr id="upstream_auth_failure"><td><code>502</code></td><td><code>upstream_auth_failure</code></td><td>The stack rejected Bitlync&#x27;s call for this connection.</td></tr>
+      <tr id="vendor_settings_unavailable"><td><code>503</code></td><td><code>vendor_settings_unavailable</code></td><td>We couldn&#x27;t load this vendor&#x27;s settings. Try again in a few minutes. The response includes Retry-After: 120.</td></tr>
       <tr id="write_in_flight"><td><code>409</code></td><td><code>write_in_flight</code></td><td>A write with this idempotency key is still in flight. Retry with the same key.</td></tr>
     </tbody>
   </table>
