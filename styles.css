@@ -536,6 +536,7 @@ footer a:hover{color:var(--dtext)}
 .err-table td:nth-child(2) code{word-break:break-word}
 .err-table tbody tr[id],#internal_error,#contact_match_ambiguous,#psa_contact_create_refused,#psa_contact_delete_refused,#password_record_refused,#stack_key_field{scroll-margin-top:88px}
 article.obj[id],#ref-tickets,#ref-capabilities,#field-coverage,#field-coverage-superops,#field-coverage-syncro{scroll-margin-top:88px}
+#api-keys-write-access{scroll-margin-top:88px}
 
 code.inline{overflow-wrap:anywhere}
 

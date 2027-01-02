@@ -90,7 +90,13 @@ tenant_id: sandbox-mainstreet
   <p class="note">401 <code class="inline">authentication_failed</code>. The API key is missing, expired, revoked, or unknown.</p>
   <p class="note">403 <code class="inline">tenant_access_denied</code>. The key is valid but is not allowed for this tenant.</p>
   <p class="note">The console Activity page returns 401 when opened with an API key. Sign in to the console to open it.</p>
-  <p class="note">More on the vault: <a href="/concepts/credential-vault/">Credential vault</a>. Error codes: <a href="/concepts/errors/">Errors</a>.</p>
+  <p class="lbl" id="api-keys-write-access">Keys and Write access</p>
+<p class="note">Your API keys are in the console under <strong>Developers</strong>, in the <strong>API</strong> tab. Developers opens on the <strong>API</strong> tab by default.</p>
+<p class="note">Each key has a <strong>Write access</strong> switch, which is on by default. When the switch is on, the key shows <strong>Can read and make changes</strong>. Only a vendor admin can change this switch.</p>
+<p class="note">To turn Write access off, turn off the switch for that key. The key shows <strong>Read only</strong>, and its writes are refused with 403 <a href="/concepts/errors/#key_read_only"><code class="inline">key_read_only</code></a>, including dry runs. Reads keep working.</p>
+<p class="note">To turn Write access back on, turn on the same switch. If the console asks you to confirm your email, select <strong>Send confirmation email</strong> and open the link in that email. Then return to Developers and turn on <strong>Write access</strong> again.</p>
+<p class="note">Rotating or reinstalling a key keeps its Write access setting.</p>
+<p class="note">More on the vault: <a href="/concepts/credential-vault/">Credential vault</a>. Error codes: <a href="/concepts/errors/">Errors</a>.</p>
       <div class="btn-row" style="margin:36px 0 0">
         <a class="btn" href="/quickstart/">Quickstart</a>
         <a class="btn" href="/reference/">Reference</a>
