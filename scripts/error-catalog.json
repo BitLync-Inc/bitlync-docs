@@ -1,6 +1,6 @@
 {
   "source": "bitlync-core api/dx/error_catalog.py build_error_catalog()",
-  "core_commit": "924e9e5c",
+  "core_commit": "d08cddbe",
   "public_export_note": "Public docs list the catalog codes that remain after the public OpenAPI export drops sandbox_reset_disabled.",
   "excluded": [
     {
@@ -176,6 +176,11 @@
       "meaning": "This idempotency key already wrote a different billing quantity. Use a new key for a new quantity."
     },
     {
+      "code": "key_read_only",
+      "http_status": 403,
+      "meaning": "This key has Read only access. Writes are refused, including dry runs. Reads keep working."
+    },
+    {
       "code": "project_company_cannot_update",
       "http_status": 422,
       "meaning": "The project company cannot be changed by this write."
@@ -239,6 +244,11 @@
       "code": "routing_msp_owned",
       "http_status": 409,
       "meaning": "The MSP sets alert routing in Connect. Nothing was saved."
+    },
+    {
+      "code": "scope_denied",
+      "http_status": 403,
+      "meaning": "This key does not have the {scope} scope. Use a key that has the scope this action needs."
     },
     {
       "code": "scope_narrowed",

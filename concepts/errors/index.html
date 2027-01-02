@@ -108,6 +108,7 @@
       <tr id="grant_revoked"><td><code>410</code></td><td><code>grant_revoked</code></td><td>The MSP revoked this grant. Stop calling this tenant until a new grant is given.</td></tr>
       <tr id="hand_edit_kept"><td><code>409</code></td><td><code>hand_edit_kept</code></td><td>The field holds a value Bitlync did not write, so nothing was sent.</td></tr>
       <tr id="idempotency_key_reused"><td><code>409</code></td><td><code>idempotency_key_reused</code></td><td>This idempotency key already wrote a different billing quantity. Use a new key for a new quantity.</td></tr>
+      <tr id="key_read_only"><td><code>403</code></td><td><code>key_read_only</code></td><td>This key has Read only access. Writes are refused, including dry runs. Reads keep working.</td></tr>
       <tr id="project_company_cannot_update"><td><code>422</code></td><td><code>project_company_cannot_update</code></td><td>The project company cannot be changed by this write.</td></tr>
       <tr id="project_header_not_supported"><td><code>422</code></td><td><code>project_header_not_supported</code></td><td>The call asked to create a project. Bitlync writes only on a project that already exists.</td></tr>
       <tr id="project_not_writable"><td><code>422</code></td><td><code>project_not_writable</code></td><td>This project type does not take the write.</td></tr>
@@ -121,6 +122,7 @@
       <tr id="request_invalid"><td><code>422</code></td><td><code>request_invalid</code></td><td>The JSON parsed, but a field or query value is not valid.</td></tr>
       <tr id="required_feature_unconfirmed"><td><code>422</code></td><td><code>required_feature_unconfirmed</code></td><td>A feature marked Required was turned off without confirming the warning. Nothing changed.</td></tr>
       <tr id="routing_msp_owned"><td><code>409</code></td><td><code>routing_msp_owned</code></td><td>The MSP sets alert routing in Connect. Nothing was saved.</td></tr>
+      <tr id="scope_denied"><td><code>403</code></td><td><code>scope_denied</code></td><td>This key does not have the {scope} scope. Use a key that has the scope this action needs.</td></tr>
       <tr id="scope_narrowed"><td><code>409</code></td><td><code>scope_narrowed</code></td><td>The MSP turned this permission off and kept the grant.</td></tr>
       <tr id="scope_parked"><td><code>409</code></td><td><code>scope_parked</code></td><td>The MSP meant to grant this write, but the permission was missing in the stack.</td></tr>
       <tr id="status_unmapped"><td><code>422</code></td><td><code>status_unmapped</code></td><td>The ticket status is not mapped on this connection.</td></tr>
