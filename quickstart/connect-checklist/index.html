@@ -113,6 +113,7 @@
   <p class="note">For Autotask, ConnectWise, and Halo, Bitlync matches customers automatically when an identifier or name points to one company, ignoring case and punctuation in names. Ambiguous or conflicting matches stay unmatched.</p>
   <ul class="note" style="padding-left:1.2em">
     <li>In the MSP portal under Mapping &gt; Customers, the MSP can match an existing customer to a company in their stack, change a match, or skip an unmatched company</li>
+    <li>If a connection is disconnected, the MSP portal returns 410 <code class="inline">grant_revoked</code> when resolving, remapping, or undoing a customer match on it, or matching one of its leftover companies: "This connection is disconnected. Reconnect it before changing customer matches." See <a href="/companies/#docs-company">Companies</a> for remapping to a connected stack.</li>
     <li>The Map companies screen in live Connect is not currently available</li>
     <li>Importing companies as new customers into the ISV, including bulk import, is not currently available</li>
     <li>Read matched customers with <code class="inline">GET /tenants/{tenant_id}/identity/mappings</code> and unmatched customers with <code class="inline">GET /tenants/{tenant_id}/identity/unmapped</code></li>
