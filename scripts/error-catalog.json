@@ -1,12 +1,17 @@
 {
   "source": "bitlync-core api/dx/error_catalog.py build_error_catalog()",
-  "core_commit": "d08cddbe",
-  "public_export_note": "Public docs list the catalog codes that remain after the public OpenAPI export drops sandbox_reset_disabled.",
+  "core_commit": "cb39ea15",
+  "public_export_note": "Public docs list the catalog codes that remain after removing the codes in excluded. Each excluded code has its reason.",
   "excluded": [
     {
       "code": "sandbox_reset_disabled",
       "http_status": 403,
       "reason": "The public OpenAPI export drops POST /sandbox/reset, and this code exists only for that route."
+    },
+    {
+      "code": "access_requests_unavailable",
+      "http_status": 503,
+      "reason": "This code is only for access requests in the MSP portal. It is not listed on the public Errors page."
     }
   ],
   "errors": [

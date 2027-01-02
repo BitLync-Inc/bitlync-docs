@@ -109,6 +109,21 @@
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">3. Configure and Done</h3>
   <p class="note">After Authorize, Connect always shows Configure, then moves to Done. When alerts are on, the MSP chooses where alerts go in Configure.</p>
 
+  <h3 id="portal-access" style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">MSP portal accounts and sign-in</h3>
+  <p class="note">A tenant belongs to one MSP organization. If Connect finishes with an email outside that MSP organization:</p>
+  <ul class="note" style="padding-left:1.2em">
+    <li>The connection and your access are saved.</li>
+    <li>Connect creates no portal account, does not sign the person in, and does not send the "You're connected" email.</li>
+    <li>An admin of that MSP organization must approve portal access. Requests expire after 30 days.</li>
+    <li>In the browser used to finish Connect, Done shows "Your team's admin will approve your portal access. We'll email you when it's ready." The requester gets an email only if approved; denied or expired requests send nothing. Done shows no portal links.</li>
+    <li>The portal sign-in page in that browser shows "Your access is waiting for your team's admin."</li>
+  </ul>
+  <p class="note">Admins approve or deny requests under "Waiting for approval" in Settings &gt; Members. Admins also see requests under Needs attention and receive an email at most once per 24 hours.</p>
+  <ul class="note" style="padding-left:1.2em">
+    <li>Approval makes the person a Member and sends the "You're in" email.</li>
+    <li>An admin cannot approve a request if the email already has a portal account in another MSP organization.</li>
+  </ul>
+
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">4. Match companies</h3>
   <p class="note">For Autotask, ConnectWise, and Halo, Bitlync matches customers automatically when an identifier or name points to one company, ignoring case and punctuation in names. Ambiguous or conflicting matches stay unmatched.</p>
   <ul class="note" style="padding-left:1.2em">
@@ -146,7 +161,7 @@
   <ul class="note" style="padding-left:1.2em">
     <li>If the page cannot save, it says "Reload the page and try again."</li>
     <li>If saves come too fast, it says "Too many saves. Wait a minute and try again."</li>
-    <li>Done links to "Go to Activity"</li>
+    <li>Done links to "Go to Activity", unless the person needs approval for <a href="#portal-access">portal access</a></li>
   </ul>
 
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">9. Activity</h3>
