@@ -108,7 +108,7 @@
       <tr id="grant_revoked"><td><code>410</code></td><td><code>grant_revoked</code></td><td>The MSP revoked this grant. Stop calling this tenant until a new grant is given.</td></tr>
       <tr id="hand_edit_kept"><td><code>409</code></td><td><code>hand_edit_kept</code></td><td>The field holds a value Bitlync did not write, so nothing was sent.</td></tr>
       <tr id="idempotency_key_reused"><td><code>409</code></td><td><code>idempotency_key_reused</code></td><td>This idempotency key already wrote a different billing quantity. Use a new key for a new quantity.</td></tr>
-      <tr id="key_read_only"><td><code>403</code></td><td><code>key_read_only</code></td><td>This key has Read only access. Writes are refused, including dry runs. Reads keep working.</td></tr>
+      <tr id="key_read_only"><td><code>403</code></td><td><code>key_read_only</code></td><td>This key has Read only access. Writes are refused, including dry runs. Reads keep working. A vendor admin can turn on Write access in Developers.</td></tr>
       <tr id="project_company_cannot_update"><td><code>422</code></td><td><code>project_company_cannot_update</code></td><td>The project company cannot be changed by this write.</td></tr>
       <tr id="project_header_not_supported"><td><code>422</code></td><td><code>project_header_not_supported</code></td><td>The call asked to create a project. Bitlync writes only on a project that already exists.</td></tr>
       <tr id="project_not_writable"><td><code>422</code></td><td><code>project_not_writable</code></td><td>This project type does not take the write.</td></tr>

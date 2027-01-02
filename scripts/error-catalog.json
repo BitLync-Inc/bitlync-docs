@@ -178,7 +178,7 @@
     {
       "code": "key_read_only",
       "http_status": 403,
-      "meaning": "This key has Read only access. Writes are refused, including dry runs. Reads keep working."
+      "meaning": "This key has Read only access. Writes are refused, including dry runs. Reads keep working. A vendor admin can turn on Write access in Developers."
     },
     {
       "code": "project_company_cannot_update",
