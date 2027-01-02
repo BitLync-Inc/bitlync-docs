@@ -1,6 +1,6 @@
 {
   "source": "bitlync-core api/dx/error_catalog.py build_error_catalog()",
-  "core_commit": "d08cddbe",
+  "core_commit": "cb39ea15",
   "public_export_note": "Public docs list the catalog codes that remain after the public OpenAPI export drops sandbox_reset_disabled.",
   "excluded": [
     {
@@ -10,6 +10,11 @@
     }
   ],
   "errors": [
+    {
+      "code": "access_requests_unavailable",
+      "http_status": 503,
+      "meaning": "Access requests in the MSP portal are unavailable right now. Try again later."
+    },
     {
       "code": "agreement_header_not_supported",
       "http_status": 422,

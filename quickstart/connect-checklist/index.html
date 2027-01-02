@@ -109,6 +109,20 @@
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">3. Configure and Done</h3>
   <p class="note">After Authorize, Connect always shows Configure, then moves to Done. When alerts are on, the MSP chooses where alerts go in Configure.</p>
 
+  <h3 id="portal-access" style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">MSP portal accounts and sign-in</h3>
+  <p class="note">When a tenant is not linked to an MSP organization, finishing Connect links it to the MSP organization for the admin email used in Connect. If that email has no portal account, Bitlync creates an MSP organization and an admin account for that email. If the email belongs to the MSP organization that already has the tenant, finishing Connect keeps that link. In both cases, Bitlync sends that email the "You're connected" message.</p>
+  <p class="note">Connect does not link a tenant to a second MSP organization. If several MSP organizations already share a tenant, those organizations keep their portal access.</p>
+  <p class="note">If the tenant is linked to an MSP organization and the email used in Connect is not part of an MSP organization with access to that tenant, the connection and the access granted to you are saved. Finishing Connect does not create a portal account or sign that person in, and it does not send them the "You're connected" email. That person needs approval from an admin of the tenant's MSP organization to get portal access.</p>
+  <ul class="note" style="padding-left:1.2em">
+    <li>Connect records a pending access request, unless the tenant already has 10 pending requests or a request for the same email and tenant was denied within the last 7 days</li>
+    <li>A pending request expires after 30 days. Finishing Connect again with the same email for the same tenant while the request is pending keeps the existing request and its expiry</li>
+    <li>While the person is waiting for approval, the Done page in the browser used to finish Connect shows "Your team's admin will approve your portal access. We'll email you when it's ready." The Done page shows no portal links for that connection, whether Connect finished fully or with missing permissions</li>
+    <li>While the person is waiting, the portal sign-in page in that same browser shows "Your access is waiting for your team's admin." Choose "Use another email" to go back to the sign-in form</li>
+  </ul>
+  <p class="note">In the MSP portal, Settings &gt; Members lists the organization's members and their roles. Pending requests appear above that list under "Waiting for approval", with the email, vendor, customer, and the time of the request. Admins also see pending requests under Needs attention. Bitlync emails the admins about pending requests, at most once in 24 hours for each MSP organization.</p>
+  <p class="note">Only admins can approve or deny a request. Choosing Deny asks the admin to confirm with "Deny request" or keep the request with "Keep request". An admin may be asked to sign in again before an approval goes through. When an admin approves, the person joins that MSP organization as a Member and receives the "You're in" email. An admin cannot approve a request if that email already has a portal account in another MSP organization.</p>
+  <p class="note">If a request is denied or expires, Bitlync sends no email to the person who requested access.</p>
+
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">4. Match companies</h3>
   <p class="note">For Autotask, ConnectWise, and Halo, Bitlync matches customers automatically when an identifier or name points to one company, ignoring case and punctuation in names. Ambiguous or conflicting matches stay unmatched.</p>
   <ul class="note" style="padding-left:1.2em">
@@ -146,7 +160,7 @@
   <ul class="note" style="padding-left:1.2em">
     <li>If the page cannot save, it says "Reload the page and try again."</li>
     <li>If saves come too fast, it says "Too many saves. Wait a minute and try again."</li>
-    <li>Done links to "Go to Activity"</li>
+    <li>Done links to "Go to Activity", unless the person needs approval for <a href="#portal-access">portal access</a></li>
   </ul>
 
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">9. Activity</h3>
