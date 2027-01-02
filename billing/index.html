@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="index,follow"/>
+<title>Quantities · Bitlync docs</title>
+<meta name="description" content="Quantity updates on billing lines the MSP matched on an existing agreement."/>
+<link rel="canonical" href="https://docs.bitlync.com/billing/"/>
+<meta property="og:title" content="Quantities · Bitlync docs"/>
+<meta property="og:description" content="Quantity updates on billing lines the MSP matched on an existing agreement."/>
+<meta property="og:url" content="https://docs.bitlync.com/billing/"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/styles.css"/>
+</head>
+<body class="docs">
+<a class="skip" href="#docs-main">Skip to content</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="https://www.bitlync.com/"><svg class="mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M4.5 7.2C12 7.2 15.2 16 22.4 16"/><path d="M4.5 11.6C11.2 11.6 15 16 22.4 16"/><path d="M4.5 16C12 16 16 16 22.4 16"/><path d="M4.5 20.4C11.2 20.4 15 16 22.4 16"/><path d="M4.5 24.8C12 24.8 15.2 16 22.4 16"/></g><circle cx="24.3" cy="16" r="1.25" fill="currentColor"/></svg> bitlync</a>
+    <a class="docs-chip" href="/">Docs</a>
+  </div>
+</header>
+<main>
+<div class="page on" id="page-docs">
+  <div class="wrap docs-shell">
+    <nav class="docs-tree" id="docs-nav" aria-label="Docs">
+      <p>Docs</p>
+      <p class="docs-grp">Get started</p>
+      <a href="/">Overview</a>
+      <a href="/quickstart/">Quickstart</a>
+      <a href="/use-cases/">Use cases</a>
+      <p class="docs-grp">Authentication</p>
+      <a href="/authentication/">API keys</a>
+      <p class="docs-grp">Core objects</p>
+      <a href="/tickets/">Tickets</a>
+      <a href="/companies/">Companies and contacts</a>
+      <a href="/members-and-time/">Members and time</a>
+      <a href="/devices/">Devices</a>
+      <a href="/projects/">Projects</a>
+      <a href="/agreements/">Agreements</a>
+      <p class="docs-grp">Billing and holds</p>
+      <a href="/billing/" class="on">Quantities</a>
+      <a href="/billing/holds/">Holds and review</a>
+      <p class="docs-grp">Webhooks</p>
+      <a href="/concepts/webhooks/">Webhooks</a>
+      <a href="/concepts/delivery/">Delivery</a>
+      <p class="docs-grp">Connect</p>
+      <a href="/quickstart/connect-checklist/">Connect checklist</a>
+      <a href="/concepts/msp-permissions/">MSP permissions</a>
+      <a href="/alerts/">Alerts setup</a>
+      <p class="docs-grp">Errors</p>
+      <a href="/concepts/errors/">Error codes</a>
+      <p class="docs-grp">PSA differences</p>
+      <a href="/psa-differences/">What differs by stack</a>
+      <a href="/psa-differences/#coverage">Coverage</a>
+      <p class="docs-grp">Reference</p>
+      <a href="/reference/">Routes and OpenAPI</a>
+      <a href="/migrations/">Migrations</a>
+      <a href="/concepts/rate-limits/">Rate limits</a>
+    </nav>
+    <div class="docs-main" id="docs-main">
+  <div class="docs-hero">
+    <p class="kicker">Billing and holds</p>
+    <h1>Quantities.</h1>
+    <p class="lede">Quantity updates on billing lines the MSP matched on an existing agreement.</p>
+  </div>
+<p class="note">The MSP matches each service to a billing line that already exists, at Connect and later on the Billing tab. The Billing tab in the MSP portal shows only when a connected vendor offers billing. You do not send the match. <code class="inline">POST /tenants/{tenant_id}/commerce/agreement-line-mappings</code> with a <code class="inline">billing:</code> product ref is refused (<code class="inline">request_invalid</code>). So is <code class="inline">POST /tenants/{tenant_id}/commerce/agreement-lines</code> for that ref. Both say to send quantities with <code class="inline">POST /tenants/{tenant_id}/billing/quantities</code>. Bitlync never creates companies, agreements, or billing lines.</p>
+<p class="note">Send absolute quantities with <code class="inline">POST /tenants/{tenant_id}/billing/quantities</code>. <code class="inline">quantity</code> is a JSON number, 0 or greater. Send quantity 0 to stop billing. There is no end-a-line call. <code class="inline">action</code> <code class="inline">end</code> on <code class="inline">POST /tenants/{tenant_id}/commerce/agreement-lines</code> is refused with 422 <code class="inline">agreement_line_action_not_allowed</code>. Billing off returns 409 <code class="inline">feature_off</code> before anything is read from or written to the MSP's stack. The grant is <code class="inline">psa.agreement.line.write</code>. <code class="inline">dry_run</code> defaults to false. <code class="inline">dry_run</code> true returns the same statuses and writes nothing.</p>
+<div class="code">
+    <div class="hd"><b>POST /tenants/{tenant_id}/billing/quantities</b><button class="copy" type="button" data-copy="{&quot;idempotency_key&quot;:&quot;docs-probe-1&quot;,&quot;dry_run&quot;:true,&quot;quantities&quot;:[{&quot;customer_ref&quot;:&quot;cust-42&quot;,&quot;customer_name&quot;:&quot;Brightside Pediatrics&quot;,&quot;service&quot;:&quot;managed-edr&quot;,&quot;quantity&quot;:44}]}">Copy</button></div>
+    <pre>{
+  "idempotency_key": "docs-probe-1",
+  "dry_run": true,
+  "quantities": [
+    {
+      "customer_ref": "cust-42",
+      "customer_name": "Brightside Pediatrics",
+      "service": "managed-edr",
+      "quantity": 44
+    }
+  ]
+}</pre>
+  </div>
+  <div class="callout">
+    <p class="note" style="margin:0">Where your stack differs, see <a href="/psa-differences/">PSA differences</a>.</p>
+  </div>
+  <p class="note">Full billing notes stay on <a href="/what-we-write/">What we write</a>. See also <a href="/billing/holds/">Holds and review</a>.</p>
+      <div class="btn-row" style="margin:36px 0 0">
+        <a class="btn" href="/quickstart/">Quickstart</a>
+        <a class="btn" href="/reference/">Reference</a>
+      </div>
+    </div>
+    <aside class="docs-rail" id="docsRail" aria-label="Code examples" hidden></aside>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Bitlync · stealth · private beta</span>
+    <span><a href="https://www.bitlync.com/">www.bitlync.com</a></span>
+  </div>
+</footer>
+<script src="/docs.js"></script>
+</body>
+</html>

@@ -10,9 +10,6 @@
     <loc>https://docs.bitlync.com/quickstart/connect-checklist/</loc>
   </url>
   <url>
-    <loc>https://docs.bitlync.com/coverage/</loc>
-  </url>
-  <url>
     <loc>https://docs.bitlync.com/concepts/</loc>
   </url>
   <url>
@@ -53,5 +50,35 @@
   </url>
   <url>
     <loc>https://docs.bitlync.com/reference/</loc>
+  </url>
+  <url>
+    <loc>https://docs.bitlync.com/authentication/</loc>
+  </url>
+  <url>
+    <loc>https://docs.bitlync.com/tickets/</loc>
+  </url>
+  <url>
+    <loc>https://docs.bitlync.com/companies/</loc>
+  </url>
+  <url>
+    <loc>https://docs.bitlync.com/members-and-time/</loc>
+  </url>
+  <url>
+    <loc>https://docs.bitlync.com/devices/</loc>
+  </url>
+  <url>
+    <loc>https://docs.bitlync.com/projects/</loc>
+  </url>
+  <url>
+    <loc>https://docs.bitlync.com/agreements/</loc>
+  </url>
+  <url>
+    <loc>https://docs.bitlync.com/billing/</loc>
+  </url>
+  <url>
+    <loc>https://docs.bitlync.com/billing/holds/</loc>
+  </url>
+  <url>
+    <loc>https://docs.bitlync.com/psa-differences/</loc>
   </url>
 </urlset>

@@ -27,40 +27,40 @@
 <main>
 <div class="page on" id="page-docs">
   <div class="wrap docs-shell">
-    <nav class="docs-tree" aria-label="Docs">
+    <nav class="docs-tree" id="docs-nav" aria-label="Docs">
       <p>Docs</p>
+      <p class="docs-grp">Get started</p>
       <a href="/">Overview</a>
       <a href="/quickstart/">Quickstart</a>
-      <div class="nest">
-        <div class="docs-folder">
-          <button type="button" class="docs-fold" aria-expanded="false" aria-controls="fold-quickstart">Chapters</button>
-          <div class="docs-fold-body" id="fold-quickstart" hidden>
-            <a href="/quickstart/connect-checklist/">Connect checklist</a>
-          </div>
-        </div>
-      </div>
-      <a href="/coverage/">Coverage</a>
-      <a href="/concepts/">Concepts</a>
-      <div class="nest">
-        <div class="docs-folder">
-          <button type="button" class="docs-fold" aria-expanded="false" aria-controls="fold-concepts">Chapters</button>
-          <div class="docs-fold-body" id="fold-concepts" hidden>
-            <a href="/concepts/store-served-reads/">Store-served reads</a>
-            <a href="/concepts/rate-limits/">Rate limits</a>
-            <a href="/concepts/delivery/">Delivery</a>
-            <a href="/concepts/webhooks/">Webhooks</a>
-            <a href="/concepts/writes/">Writes</a>
-            <a href="/concepts/credential-vault/">Credential vault</a>
-            <a href="/concepts/errors/">Errors</a>
-            <a href="/concepts/msp-permissions/">MSP permissions</a>
-          </div>
-        </div>
-      </div>
-      <a href="/what-we-write/" class="on">What we write</a>
-      <a href="/alerts/">Alerts</a>
       <a href="/use-cases/">Use cases</a>
+      <p class="docs-grp">Authentication</p>
+      <a href="/authentication/">API keys</a>
+      <p class="docs-grp">Core objects</p>
+      <a href="/tickets/">Tickets</a>
+      <a href="/companies/">Companies and contacts</a>
+      <a href="/members-and-time/">Members and time</a>
+      <a href="/devices/">Devices</a>
+      <a href="/projects/">Projects</a>
+      <a href="/agreements/">Agreements</a>
+      <p class="docs-grp">Billing and holds</p>
+      <a href="/billing/">Quantities</a>
+      <a href="/billing/holds/">Holds and review</a>
+      <p class="docs-grp">Webhooks</p>
+      <a href="/concepts/webhooks/">Webhooks</a>
+      <a href="/concepts/delivery/">Delivery</a>
+      <p class="docs-grp">Connect</p>
+      <a href="/quickstart/connect-checklist/">Connect checklist</a>
+      <a href="/concepts/msp-permissions/">MSP permissions</a>
+      <a href="/alerts/">Alerts setup</a>
+      <p class="docs-grp">Errors</p>
+      <a href="/concepts/errors/">Error codes</a>
+      <p class="docs-grp">PSA differences</p>
+      <a href="/psa-differences/">What differs by stack</a>
+      <a href="/psa-differences/#coverage">Coverage</a>
+      <p class="docs-grp">Reference</p>
+      <a href="/reference/">Routes and OpenAPI</a>
       <a href="/migrations/">Migrations</a>
-      <a href="/reference/">Reference</a>
+      <a href="/concepts/rate-limits/">Rate limits</a>
     </nav>
     <div class="docs-main" id="docs-main">
 
@@ -69,7 +69,7 @@
     <h1>What we write.</h1>
     <p class="lede">Quantity updates on billing lines the MSP matched on an existing agreement.</p>
   </div>
-  <p class="note">The MSP matches each service to a billing line that already exists, at Connect and later on the Billing tab. You do not send the match. <code class="inline">POST /tenants/{tenant_id}/commerce/agreement-line-mappings</code> with a <code class="inline">billing:</code> product ref is refused (<code class="inline">request_invalid</code>). So is <code class="inline">POST /tenants/{tenant_id}/commerce/agreement-lines</code> for that ref. Both say to send quantities with <code class="inline">POST /tenants/{tenant_id}/billing/quantities</code>. Bitlync never creates companies, agreements, or billing lines.</p>
+  <p class="note">The MSP matches each service to a billing line that already exists, at Connect and later on the Billing tab. The Billing tab in the MSP portal shows only when a connected vendor offers billing. You do not send the match. <code class="inline">POST /tenants/{tenant_id}/commerce/agreement-line-mappings</code> with a <code class="inline">billing:</code> product ref is refused (<code class="inline">request_invalid</code>). So is <code class="inline">POST /tenants/{tenant_id}/commerce/agreement-lines</code> for that ref. Both say to send quantities with <code class="inline">POST /tenants/{tenant_id}/billing/quantities</code>. Bitlync never creates companies, agreements, or billing lines.</p>
   <p class="note">List your services with <code class="inline">PUT /isv/billing-services</code>. <code class="inline">unit</code> is <code class="inline">per_user</code>, <code class="inline">per_device</code>, <code class="inline">per_gb</code>, or <code class="inline">flat</code>. <code class="inline">sent</code> is <code class="inline">daily</code> or <code class="inline">monthly</code>: how often you send quantities. Omit <code class="inline">key</code> on a new service and one is made from the name.</p>
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">Billing services</h3>
   <p class="note">Configure &gt; Billing services is where the catalog is edited, and only while Billing is on. An empty catalog starts as three equal cards: upload a CSV or Excel price list, scan your website, or add a service by hand. A price list guesses the unit and how you bill. How you bill stays unset when the wording is not clear enough.</p>
@@ -81,7 +81,7 @@
   <p class="note">On the sandbox, <code class="inline">PUT /isv/billing-services</code> requires <code class="inline">catalog_token</code> from <code class="inline">GET /isv/billing-services</code>. A token that does not match the saved catalog is refused, and nothing is saved. OpenAPI 0.101.0 lists <code class="inline">catalog_token</code> on <code class="inline">BillingServicesBody</code> and requires it.</p>
   <p class="note">Two services with the same <code class="inline">key</code> are refused. The sandbox returned 422 <code class="inline">request_invalid</code> and the message "Two billing services use the key 'same-id'."</p>
   <p class="note">In the console, Add as service saves a service pick as a product. It is resolved on each customer's own agreement. Unresolved picks show as Unmatched in Activity. Report ids are unique in that flow. A duplicate there says "Two billing services use the report id {id}." <code class="inline">report_id</code> is not a public API field. The API duplicate is the key message above.</p>
-  <p class="note">A billing write happens when you send a quantity, on that cadence. Bitlync does not send quantities on its own. The MSP sets the change limit on the Billing tab. It defaults to on, at 25%. Advanced review defaults to off. A quantity inside the limit is written on the matched line. The same quantity as last time comes back <code class="inline">unchanged</code>. A change over the limit comes back <code class="inline">waiting</code> with reason <code class="inline">big_change</code> (the MSP sees "More than your change limit"). With Advanced review on, the row is <code class="inline">waiting</code> with reason <code class="inline">review</code>. If a quantity drops from above 0 to 0, Bitlync holds it for the MSP to approve, even if the change limit is off. If a customer has no billing line yet, the MSP can click Not billed for that customer and service. Later quantities for that customer and service come back <code class="inline">not_billed</code> and are not written. To bill that customer later, the MSP matches a line under Mapping &gt; Customers. You cannot skip that review by writing the line yourself.</p>
+  <p class="note">A billing write happens when you send a quantity, on that cadence. Bitlync does not send quantities on its own. The MSP sets the change limit on the Billing tab. The Billing tab in the MSP portal shows only when a connected vendor offers billing. It defaults to on, at 25%. Advanced review defaults to off. A quantity inside the limit is written on the matched line. The same quantity as last time comes back <code class="inline">unchanged</code>. A change over the limit comes back <code class="inline">waiting</code> with reason <code class="inline">big_change</code> (the MSP sees "More than your change limit"). With Advanced review on, the row is <code class="inline">waiting</code> with reason <code class="inline">review</code>. If a quantity drops from above 0 to 0, Bitlync holds it for the MSP to approve, even if the change limit is off. If a customer has no billing line yet, the MSP can click Not billed for that customer and service. Later quantities for that customer and service come back <code class="inline">not_billed</code> and are not written. To bill that customer later, the MSP matches a line under Mapping &gt; Customers. You cannot skip that review by writing the line yourself.</p>
   <p class="note">Send absolute quantities with <code class="inline">POST /tenants/{tenant_id}/billing/quantities</code>. <code class="inline">quantity</code> is a JSON number, 0 or greater. Send quantity 0 to stop billing. There is no end-a-line call. <code class="inline">action</code> <code class="inline">end</code> on <code class="inline">POST /tenants/{tenant_id}/commerce/agreement-lines</code> is refused with 422 <code class="inline">agreement_line_action_not_allowed</code>. Billing off returns 409 <code class="inline">feature_off</code> before anything is read from or written to the MSP's stack. The grant is <code class="inline">psa.agreement.line.write</code>. <code class="inline">dry_run</code> defaults to false. <code class="inline">dry_run</code> true returns the same statuses and writes nothing.</p>
   <div class="code">
     <div class="hd"><b>POST /tenants/{tenant_id}/billing/quantities</b><button class="copy" type="button" data-copy="{&quot;idempotency_key&quot;:&quot;docs-probe-1&quot;,&quot;dry_run&quot;:true,&quot;quantities&quot;:[{&quot;customer_ref&quot;:&quot;cust-42&quot;,&quot;customer_name&quot;:&quot;Brightside Pediatrics&quot;,&quot;service&quot;:&quot;managed-edr&quot;,&quot;quantity&quot;:44}]}">Copy</button></div>
@@ -132,11 +132,11 @@
   <p class="note">When a company is created or updated, you can list those events or get a signed webhook. After a tenant sync, <code class="inline">GET /tenants/{id}/connections/events?kind=company.updated</code> (also created). Optional signed webhook. Grant is the connection (<code class="inline">psa.company.events</code>). Missing is <code class="inline">grant_missing</code>.</p>
   <p class="note">Reads include <code class="inline">vendor: { connector, native_id, native }</code>. <code class="inline">native</code> is the same payload as <code class="inline">.raw</code>. Ticket writes accept optional <code class="inline">vendor_native</code> on <code class="inline">POST /tenants/{tenant_id}/tickets</code> and <code class="inline">POST /tenants/{tenant_id}/tickets/write</code>. <code class="inline">POST /tenants/{tenant_id}/companies/write</code> writes a custom-field value on an existing company via <code class="inline">vendor_native</code>. Value writes use the <code class="inline">psa.company.update</code> grant, off by default. A missing grant is <code class="inline">grant_missing</code>. The write never creates a company. Halo and ConnectWise: <code class="inline">ensure_custom_field</code> creates the missing field definition (Halo rich text, ConnectWise URL). The field works live on Halo and ConnectWise. It is created once in your stack under the MSP's standing <code class="inline">psa.company.field.create</code> grant, and an existing field with the same label is reused. The field label shows on Configure. SuperOps writes the contract-link value to one existing client custom field labelled Contract Link. That SuperOps write does not create the field or the company. SuperOps accepts a text, paragraph, or URL custom field. A text or paragraph field gets the plain https URL. A URL field gets a JSON string whose url is that https URL and whose link text is "Contract". If the existing field is any other type, the write returns 422 <code class="inline">company_field_type_refused</code> and does not change the field. If the field id cannot be stored, the response is 422 <code class="inline">company_field_id_unsupported</code>; nothing is written, and the vendor is not called. A SuperOps commit with no stored field id pins the existing Contract Link field when there is exactly one match; dry_run does not save an id. A live Halo or SuperOps write that still has no stored field id is <code class="inline">company_field_not_provisioned</code>. A generic custom-field write on a production connection is still <code class="inline">psa_company_update_refused</code>. The contract-link value is the exception for Halo, ConnectWise, and SuperOps. Syncro writes the contract-link value to the existing Syncro customer field named "Contract Link". The MSP creates that field in Syncro first. Create a custom field named Contract Link in Syncro. Use a Web Link field on customers, under Admin → Customers → Customer Custom Fields. The Syncro write does not create the field or the company. The value must be an https URL. Syncro contract-link writes use the <code class="inline">psa.company.update</code> grant, off by default. A request with <code class="inline">ensure_custom_field</code> asks Syncro to create the field definition, and Syncro returns 422 <code class="inline">request_invalid</code>. If the Contract Link field is missing or was renamed, the result comes back with <code class="inline">success</code> false and <code class="inline">status</code> <code class="inline">field_missing</code>. The Syncro response returns only the customer id and the Contract Link value. Autotask writes the contract-link value to a user-defined field on an existing Autotask company. Save an ASCII field label for Autotask in Bitlync. The MSP creates a writable text or URL field with that label for companies in Autotask first. Bitlync never creates the field or the company. In your request, use the saved label; capitalization does not matter, but a different name is refused. If no label is saved for Autotask, use Contract Link, ContractLink, Bitlync Contract Link, BitlyncContractLink, or cfBitlyncContractLink. Each call writes one field. The value must be an https URL, and <code class="inline">"value": null</code> clears the field. A request that leaves out <code class="inline">value</code> is refused. Autotask contract-link writes use the <code class="inline">psa.company.update</code> grant, off by default. Sending <code class="inline">ensure_custom_field</code> returns 422 <code class="inline">request_invalid</code>. Bitlync can update or clear a value it wrote before. If the field already contains the same value, the write succeeds and changes nothing. After writing, Bitlync reads the field back and returns <code class="inline">success</code> false if it cannot confirm the value. 422 <code class="inline">autotask_udf_missing_create_in_autotask</code>: you tried to write to an Autotask field that is missing or inactive. The MSP creates the field in Autotask first, then you retry. 422 <code class="inline">company_field_type_refused</code>: the Autotask field is not a writable text or URL field. This includes picklist, number, date, boolean, reference, and read-only fields. Use a writable text or URL field. 409 <code class="inline">hand_edit_kept</code>: the Autotask field contains a different value that Bitlync did not write. Autotask ignores <code class="inline">overwrite_hand_edit</code>. The MSP clears the field in Autotask, then you retry.</p>
   <p class="note">PSA company create is not supported: companies are created by the MSP. A PSA create returns 403 <code class="inline">company_create_not_supported</code> with no PSA call. Match to an existing company instead.</p>
-  <p class="note">Device write runs when the MSP turns on that grant. Exact-name Match fills Match when one PSA company name hits one ISV customer. Ambiguous names stay Needs match. Each row is Match, company import from PSA, or Skip. Bulk unmatched import takes a <code class="inline">dry_run</code> preview. Company import creates the customer in the ISV. Contacts are list and match. Ticket create and update take board, queue, status, and priority ids from the lists for that stack. Autotask lists queues, statuses, and priorities. ConnectWise and Halo list boards, statuses, and priorities. Syncro lists statuses and priorities. SuperOps lists statuses through <code class="inline">GET /tenants/{tenant_id}/ticket-statuses</code>. SuperOps does not list boards or priorities. An unknown id returns 422. A missing grant is <code class="inline">grant_missing</code>.</p>
+  <p class="note">Device write runs when the MSP turns on that grant. For Autotask, ConnectWise, and Halo, Bitlync matches customers automatically when the names identify one company. In the MSP portal under Mapping > Customers, the MSP can match remaining customers by hand. The Map companies screen in live Connect and company import are not currently available. Contacts are list and match. Ticket create and update take board, queue, status, and priority ids from the lists for that stack. Autotask lists queues, statuses, and priorities. ConnectWise and Halo list boards, statuses, and priorities. Syncro lists statuses and priorities. SuperOps lists statuses through <code class="inline">GET /tenants/{tenant_id}/ticket-statuses</code>. SuperOps does not list boards or priorities. An unknown id returns 422. A missing grant is <code class="inline">grant_missing</code>.</p>
   <p class="note">A write that does not apply returns a stable <code class="inline">code</code>, one sentence, and <code class="inline">doc_url</code>.</p>
   <p class="note"><code class="inline">agreement_header_not_supported</code>: the call asked to create an agreement.</p>
   <p class="note"><code class="inline">agreement_requires_existing</code>: missing or unknown agreement.</p>
-  <p class="note">Autotask reads projects. ConnectWise and Halo write on an existing project. SuperOps and Syncro do not list projects.</p>
+  <p class="note">Autotask reads projects. ConnectWise reads projects. On a live ConnectWise connection, <code class="inline">POST /tenants/{tenant_id}/tickets</code> is refused when the write-back target is a project. With <code class="inline">dry_run</code> set to true, ConnectWise previews that request and writes nothing to ConnectWise. Live ConnectWise requests create service tickets when the write-back target is a service ticket. Halo reads projects and creates a ticket with a project-class ticket type when the write-back target is a project. SuperOps and Syncro do not list projects. ConnectWise and Halo ignore <code class="inline">project_source_id</code>. For ConnectWise, sending <code class="inline">project_source_id</code> does not change the write-back target: a live request posts a service ticket when the target is a service ticket, and is refused when the target is a project.</p>
   <p class="note"><code class="inline">project_requires_existing</code>: missing or unknown project.</p>
   <p class="note"><code class="inline">project_header_not_supported</code>: the call asked to create a project.</p>
   <p class="note"><code class="inline">project_not_writable</code>: this project will not take the write.</p>

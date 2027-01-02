@@ -92,4 +92,64 @@
     var t=document.getElementById(location.hash.slice(1));
     if(t) setTimeout(function(){ t.scrollIntoView({block:'start'}); }, 30);
   }
+
+  var nav=document.getElementById('docs-nav');
+  if(nav && nav.parentNode){
+    var menu=document.createElement('button');
+    menu.type='button';
+    menu.className='docs-menu';
+    menu.setAttribute('aria-controls','docs-nav');
+    menu.setAttribute('aria-expanded','false');
+    menu.textContent='Menu';
+    nav.parentNode.insertBefore(menu, nav);
+    var mq=window.matchMedia('(max-width: 899px)');
+    function setMenu(open){
+      menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+      nav.classList.toggle('is-open', open);
+      menu.textContent=open ? 'Close menu' : 'Menu';
+    }
+    function syncMenu(){
+      if(mq.matches){
+        menu.hidden=false;
+        nav.classList.add('docs-nav-collapsed');
+        if(menu.getAttribute('aria-expanded')!=='true') nav.classList.remove('is-open');
+      } else {
+        menu.hidden=true;
+        nav.classList.remove('docs-nav-collapsed');
+        nav.classList.remove('is-open');
+        menu.setAttribute('aria-expanded','false');
+        menu.textContent='Menu';
+      }
+    }
+    menu.addEventListener('click', function(){
+      setMenu(menu.getAttribute('aria-expanded')!=='true');
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){
+        setMenu(false);
+        menu.focus();
+      }
+    });
+    if(mq.addEventListener) mq.addEventListener('change', syncMenu);
+    else if(mq.addListener) mq.addListener(syncMenu);
+    syncMenu();
+  }
+
+  var coverageLink=document.querySelector('.docs-tree a[href="/psa-differences/#coverage"]');
+  var differencesLink=document.querySelector('.docs-tree a[href="/psa-differences/"]');
+  if(coverageLink && differencesLink && location.pathname.replace(/\/index\.html$/,'/').replace(/\/+$/,'')==='/psa-differences'){
+    function syncPsaNav(){
+      var atCoverage=location.hash==='#coverage';
+      [[coverageLink,atCoverage],[differencesLink,!atCoverage]].forEach(function(pair){
+        var link=pair[0], current=pair[1];
+        link.classList.toggle('on',current);
+        if(current) link.setAttribute('aria-current',link===coverageLink?'location':'page');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('hashchange',syncPsaNav);
+    window.addEventListener('popstate',syncPsaNav);
+    window.addEventListener('pageshow',syncPsaNav);
+    syncPsaNav();
+  }
 })();

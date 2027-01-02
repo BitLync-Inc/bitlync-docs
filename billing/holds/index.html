@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="index,follow"/>
+<title>Holds and review · Bitlync docs</title>
+<meta name="description" content="Holds and review for billing quantities."/>
+<link rel="canonical" href="https://docs.bitlync.com/billing/holds/"/>
+<meta property="og:title" content="Holds and review · Bitlync docs"/>
+<meta property="og:description" content="Holds and review for billing quantities."/>
+<meta property="og:url" content="https://docs.bitlync.com/billing/holds/"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/styles.css"/>
+</head>
+<body class="docs">
+<a class="skip" href="#docs-main">Skip to content</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="https://www.bitlync.com/"><svg class="mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M4.5 7.2C12 7.2 15.2 16 22.4 16"/><path d="M4.5 11.6C11.2 11.6 15 16 22.4 16"/><path d="M4.5 16C12 16 16 16 22.4 16"/><path d="M4.5 20.4C11.2 20.4 15 16 22.4 16"/><path d="M4.5 24.8C12 24.8 15.2 16 22.4 16"/></g><circle cx="24.3" cy="16" r="1.25" fill="currentColor"/></svg> bitlync</a>
+    <a class="docs-chip" href="/">Docs</a>
+  </div>
+</header>
+<main>
+<div class="page on" id="page-docs">
+  <div class="wrap docs-shell">
+    <nav class="docs-tree" id="docs-nav" aria-label="Docs">
+      <p>Docs</p>
+      <p class="docs-grp">Get started</p>
+      <a href="/">Overview</a>
+      <a href="/quickstart/">Quickstart</a>
+      <a href="/use-cases/">Use cases</a>
+      <p class="docs-grp">Authentication</p>
+      <a href="/authentication/">API keys</a>
+      <p class="docs-grp">Core objects</p>
+      <a href="/tickets/">Tickets</a>
+      <a href="/companies/">Companies and contacts</a>
+      <a href="/members-and-time/">Members and time</a>
+      <a href="/devices/">Devices</a>
+      <a href="/projects/">Projects</a>
+      <a href="/agreements/">Agreements</a>
+      <p class="docs-grp">Billing and holds</p>
+      <a href="/billing/">Quantities</a>
+      <a href="/billing/holds/" class="on">Holds and review</a>
+      <p class="docs-grp">Webhooks</p>
+      <a href="/concepts/webhooks/">Webhooks</a>
+      <a href="/concepts/delivery/">Delivery</a>
+      <p class="docs-grp">Connect</p>
+      <a href="/quickstart/connect-checklist/">Connect checklist</a>
+      <a href="/concepts/msp-permissions/">MSP permissions</a>
+      <a href="/alerts/">Alerts setup</a>
+      <p class="docs-grp">Errors</p>
+      <a href="/concepts/errors/">Error codes</a>
+      <p class="docs-grp">PSA differences</p>
+      <a href="/psa-differences/">What differs by stack</a>
+      <a href="/psa-differences/#coverage">Coverage</a>
+      <p class="docs-grp">Reference</p>
+      <a href="/reference/">Routes and OpenAPI</a>
+      <a href="/migrations/">Migrations</a>
+      <a href="/concepts/rate-limits/">Rate limits</a>
+    </nav>
+    <div class="docs-main" id="docs-main">
+  <div class="docs-hero">
+    <p class="kicker">Billing and holds</p>
+    <h1>Holds and review.</h1>
+  </div>
+<p class="note">A billing write happens when you send a quantity, on that cadence. Bitlync does not send quantities on its own. The MSP sets the change limit on the Billing tab. The Billing tab in the MSP portal shows only when a connected vendor offers billing. It defaults to on, at 25%. Advanced review defaults to off. A quantity inside the limit is written on the matched line. The same quantity as last time comes back <code class="inline">unchanged</code>. A change over the limit comes back <code class="inline">waiting</code> with reason <code class="inline">big_change</code> (the MSP sees "More than your change limit"). With Advanced review on, the row is <code class="inline">waiting</code> with reason <code class="inline">review</code>. If a quantity drops from above 0 to 0, Bitlync holds it for the MSP to approve, even if the change limit is off. If a customer has no billing line yet, the MSP can click Not billed for that customer and service. Later quantities for that customer and service come back <code class="inline">not_billed</code> and are not written. To bill that customer later, the MSP matches a line under Mapping &gt; Customers. You cannot skip that review by writing the line yourself.</p>
+<p class="note">The MSP can approve or dismiss a mapped billing line item. Approve updates the quantity on the matched line of an existing agreement. Dismiss does not change the agreement. Billing line writes are on Autotask, ConnectWise, Halo, and Syncro. SuperOps does not write billing lines.</p>
+  <p class="note">Full billing notes stay on <a href="/what-we-write/">What we write</a>.</p>
+      <div class="btn-row" style="margin:36px 0 0">
+        <a class="btn" href="/quickstart/">Quickstart</a>
+        <a class="btn" href="/reference/">Reference</a>
+      </div>
+    </div>
+    <aside class="docs-rail" id="docsRail" aria-label="Code examples" hidden></aside>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Bitlync · stealth · private beta</span>
+    <span><a href="https://www.bitlync.com/">www.bitlync.com</a></span>
+  </div>
+</footer>
+<script src="/docs.js"></script>
+</body>
+</html>

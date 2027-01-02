@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="index,follow"/>
+<title>Projects · Bitlync docs</title>
+<meta name="description" content="Projects."/>
+<link rel="canonical" href="https://docs.bitlync.com/projects/"/>
+<meta property="og:title" content="Projects · Bitlync docs"/>
+<meta property="og:description" content="Projects."/>
+<meta property="og:url" content="https://docs.bitlync.com/projects/"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/styles.css"/>
+</head>
+<body class="docs">
+<a class="skip" href="#docs-main">Skip to content</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="https://www.bitlync.com/"><svg class="mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M4.5 7.2C12 7.2 15.2 16 22.4 16"/><path d="M4.5 11.6C11.2 11.6 15 16 22.4 16"/><path d="M4.5 16C12 16 16 16 22.4 16"/><path d="M4.5 20.4C11.2 20.4 15 16 22.4 16"/><path d="M4.5 24.8C12 24.8 15.2 16 22.4 16"/></g><circle cx="24.3" cy="16" r="1.25" fill="currentColor"/></svg> bitlync</a>
+    <a class="docs-chip" href="/">Docs</a>
+  </div>
+</header>
+<main>
+<div class="page on" id="page-docs">
+  <div class="wrap docs-shell">
+    <nav class="docs-tree" id="docs-nav" aria-label="Docs">
+      <p>Docs</p>
+      <p class="docs-grp">Get started</p>
+      <a href="/">Overview</a>
+      <a href="/quickstart/">Quickstart</a>
+      <a href="/use-cases/">Use cases</a>
+      <p class="docs-grp">Authentication</p>
+      <a href="/authentication/">API keys</a>
+      <p class="docs-grp">Core objects</p>
+      <a href="/tickets/">Tickets</a>
+      <a href="/companies/">Companies and contacts</a>
+      <a href="/members-and-time/">Members and time</a>
+      <a href="/devices/">Devices</a>
+      <a href="/projects/" class="on">Projects</a>
+      <a href="/agreements/">Agreements</a>
+      <p class="docs-grp">Billing and holds</p>
+      <a href="/billing/">Quantities</a>
+      <a href="/billing/holds/">Holds and review</a>
+      <p class="docs-grp">Webhooks</p>
+      <a href="/concepts/webhooks/">Webhooks</a>
+      <a href="/concepts/delivery/">Delivery</a>
+      <p class="docs-grp">Connect</p>
+      <a href="/quickstart/connect-checklist/">Connect checklist</a>
+      <a href="/concepts/msp-permissions/">MSP permissions</a>
+      <a href="/alerts/">Alerts setup</a>
+      <p class="docs-grp">Errors</p>
+      <a href="/concepts/errors/">Error codes</a>
+      <p class="docs-grp">PSA differences</p>
+      <a href="/psa-differences/">What differs by stack</a>
+      <a href="/psa-differences/#coverage">Coverage</a>
+      <p class="docs-grp">Reference</p>
+      <a href="/reference/">Routes and OpenAPI</a>
+      <a href="/migrations/">Migrations</a>
+      <a href="/concepts/rate-limits/">Rate limits</a>
+    </nav>
+    <div class="docs-main" id="docs-main">
+  <div class="docs-hero">
+    <p class="kicker">Core objects</p>
+    <h1>Projects.</h1>
+  </div>
+<p class="note">Autotask reads projects. ConnectWise reads projects. On a live ConnectWise connection, <code class="inline">POST /tenants/{tenant_id}/tickets</code> is refused when the write-back target is a project. With <code class="inline">dry_run</code> set to true, ConnectWise previews that request and writes nothing to ConnectWise. Live ConnectWise requests create service tickets when the write-back target is a service ticket. Halo reads projects and creates a ticket with a project-class ticket type when the write-back target is a project. SuperOps and Syncro do not list projects. ConnectWise and Halo ignore <code class="inline">project_source_id</code>. For ConnectWise, sending <code class="inline">project_source_id</code> does not change the write-back target: a live request posts a service ticket when the target is a service ticket, and is refused when the target is a project.</p>
+<p class="note"><code class="inline">project_requires_existing</code>: missing or unknown project.</p>
+<p class="note"><code class="inline">project_header_not_supported</code>: the call asked to create a project.</p>
+<p class="note"><code class="inline">project_not_writable</code>: this project will not take the write.</p>
+<p class="note"><code class="inline">project_company_cannot_update</code>: the project’s company cannot be updated.</p>
+  <div class="callout">
+    <p class="note" style="margin:0">Where your stack differs, see <a href="/psa-differences/">PSA differences</a>.</p>
+  </div>
+      <div class="btn-row" style="margin:36px 0 0">
+        <a class="btn" href="/quickstart/">Quickstart</a>
+        <a class="btn" href="/reference/">Reference</a>
+      </div>
+    </div>
+    <aside class="docs-rail" id="docsRail" aria-label="Code examples" hidden></aside>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Bitlync · stealth · private beta</span>
+    <span><a href="https://www.bitlync.com/">www.bitlync.com</a></span>
+  </div>
+</footer>
+<script src="/docs.js"></script>
+</body>
+</html>
