@@ -92,7 +92,7 @@ tenant_id: sandbox-mainstreet
   </div>
   <p class="note">Reads include <code class="inline">vendor.native</code>. <code class="inline">.raw</code> is the same payload and is read-only. Writes take optional <code class="inline">vendor_native</code>.</p>
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">POST tickets</h3>
-  <p class="note"><code class="inline">dry_run</code> defaults to false, so a write is real. Send an <code class="inline">idempotency_key</code>; the same key on a retry returns <code class="inline">idempotent_replay</code>. Test writes in the sandbox. Optional: <code class="inline">dry_run: true</code> checks a write against a new MSP's setup without creating a record.</p>
+  <p class="note"><code class="inline">dry_run</code> defaults to false, so a write is real. Send an <code class="inline">idempotency_key</code>; the same key on a retry returns <code class="inline">idempotent_replay</code>. Test writes in the sandbox. Optional: <code class="inline">dry_run: true</code> checks a write against a new MSP's setup without creating a record. A read-only key gets 403 <code class="inline">key_read_only</code>, including on a dry run.</p>
   <div class="two">
     <article>
       <p class="path">POST /tenants/{tenant_id}/tickets</p>

@@ -16,7 +16,7 @@ The job: they already wrote vendor clients. They change those calls to Bitlync. 
 - Check coverage against what Bitlync actually ships. Do not invent objects or routes.
 - Reads first. Then writes. Webhooks only if they already exist in product.
 - Keep the old vendor clients until Bitlync matches in their environment.
-- Use `dry_run` as the shadow pass on writes. Compare shape, do not cut over on a preview.
+- Use `dry_run` as the shadow pass on writes. Compare shape, do not cut over on a preview. A read-only key gets 403 `key_read_only`, including on a dry run.
 - Billing writes are quantity updates on lines the MSP matched. For Autotask, ConnectWise, and Halo, Bitlync matches customers automatically when the names identify one company. In the MSP portal under Mapping > Customers, the MSP can match remaining customers by hand. The Map companies screen in live Connect and company import are not currently available.
 - Update the quantity on an existing line the MSP matched on an existing agreement, with `POST /tenants/{tenant_id}/billing/quantities`. Quantity 0 stops billing. Ending a line is refused. Bitlync never creates agreements or lines. Public word is Agreement, not Contract. Site word for the line is Billing line item.
 - MSP pastes their own keys. Name a missing permission in the connect flow. Do not claim OAuth unless that vendor actually publishes a partner app.
@@ -61,7 +61,7 @@ Replace create/update only after reads match.
 - PSA company create is not supported (403 `company_create_not_supported`); the MSP creates companies. A distributor create is the distributor write.
 - Device write runs when the MSP turns on that grant.
 
-Every write: `dry_run` first, then apply. Same payload in sandbox. A refused write is HTTP 422 with a stable code, one English sentence, and a docs URL.
+Every write: `dry_run` first, then apply. Same payload in sandbox. A read-only key gets 403 `key_read_only`, including on a dry run. A refused write is HTTP 422 with a stable code, one English sentence, and a docs URL.
 
 ## Phase 5 — Webhooks
 
