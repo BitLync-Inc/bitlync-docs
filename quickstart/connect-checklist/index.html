@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="robots" content="index,follow"/>
 <title>First-customer Connect checklist · Bitlync docs</title>
-<meta name="description" content="Halo + ConnectWise checklist for the MSP connecting so an ISV can use Bitlync. Halo and ConnectWise first connect."/>
+<meta name="description" content="Connect checklist for the MSP connecting so an ISV can use Bitlync. Autotask, ConnectWise, Halo, SuperOps, and Syncro."/>
 <link rel="canonical" href="https://docs.bitlync.com/quickstart/connect-checklist/"/>
 <meta property="og:title" content="First-customer Connect checklist · Bitlync docs"/>
-<meta property="og:description" content="Halo + ConnectWise checklist for the MSP connecting so an ISV can use Bitlync. Halo and ConnectWise first connect."/>
+<meta property="og:description" content="Connect checklist for the MSP connecting so an ISV can use Bitlync. Autotask, ConnectWise, Halo, SuperOps, and Syncro."/>
 <meta property="og:url" content="https://docs.bitlync.com/quickstart/connect-checklist/"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -35,7 +35,7 @@
         <div class="docs-folder">
           <button type="button" class="docs-fold" aria-expanded="true" aria-controls="fold-quickstart">Chapters</button>
           <div class="docs-fold-body" id="fold-quickstart">
-            <a href="/quickstart/connect-checklist/" class="on">Connect checklist (Halo/CW)</a>
+            <a href="/quickstart/connect-checklist/" class="on">Connect checklist</a>
           </div>
         </div>
       </div>
@@ -67,23 +67,31 @@
   <div class="docs-hero">
     <p class="kicker">Quickstart</p>
     <h1>First-customer Connect checklist</h1>
-    <p class="lede">Halo + ConnectWise. For the MSP connecting so an ISV can use Bitlync. Not Azure.</p>
+    <p class="lede">Autotask, ConnectWise, Halo, SuperOps, and Syncro. For the MSP connecting so an ISV can use Bitlync. Not Azure.</p>
   </div>
 
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">Before you start</h3>
   <ul class="note" style="padding-left:1.2em">
     <li>ISV has a Bitlync key and a tenant for this MSP</li>
-    <li>MSP can sign in to their <strong>Halo</strong> or <strong>ConnectWise</strong> as admin (or someone who can make an API app / API member)</li>
+    <li>MSP can sign in to their stack as admin, or someone who can create the API credentials for that stack</li>
     <li>MSP knows they will paste keys into <strong>Bitlync Connect</strong> (hosted). Those keys stay in Bitlync Connect</li>
-    <li>Decide which PSA is first for this MSP (Halo or ConnectWise). One connection at a time</li>
+    <li>Decide which stack is first for this MSP: Autotask, ConnectWise, Halo, SuperOps, or Syncro. One connection at a time</li>
   </ul>
 
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">1. Open Connect</h3>
   <ul class="note" style="padding-left:1.2em">
     <li>From the ISV product (or Bitlync link), MSP opens the <strong>hosted Connect</strong> link for that vendor</li>
     <li>MSP accepts <strong>MSP Connect Terms</strong> before keys save</li>
-    <li>Follow the numbered steps beside the fields (Halo: Halo address, client ID, client secret; ConnectWise: company id, public/private keys, client id, base URL)</li>
+    <li>Follow the numbered steps beside the fields for the stack the MSP chose</li>
   </ul>
+  <ul class="note" style="padding-left:1.2em">
+    <li><strong>Autotask:</strong> API user username, API user secret, API tracking ID, and API base URL (optional)</li>
+    <li><strong>ConnectWise:</strong> ConnectWise site, Company ID, Public key, and Private key</li>
+    <li><strong>Halo:</strong> Halo address, Client ID, and Client secret. Tenant only if Halo asks for it</li>
+    <li><strong>SuperOps:</strong> SuperOps address and API token</li>
+    <li><strong>Syncro:</strong> Syncro subdomain and API token</li>
+  </ul>
+
 
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">2. Keys and permissions</h3>
   <ul class="note" style="padding-left:1.2em">
@@ -133,7 +141,7 @@
 
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">6. Boards / statuses / priorities (ticket writes)</h3>
   <ul class="note" style="padding-left:1.2em">
-    <li>Confirm Bitlync can list the PSA’s <strong>boards</strong> (or Halo teams), <strong>statuses</strong>, and <strong>priorities</strong></li>
+    <li>Confirm Bitlync can list the routing ids for that stack. Autotask lists queues, statuses, and priorities. ConnectWise and Halo list boards, statuses, and priorities. Syncro lists statuses and priorities. SuperOps lists statuses through <code class="inline">GET /tenants/{tenant_id}/ticket-statuses</code>. SuperOps does not list boards or priorities</li>
     <li>Use those when opening or updating tickets so writes land on a board/status the MSP recognizes</li>
     <li>Ticket create / update / note / close / time: preview with <code class="inline">dry_run</code>, then commit</li>
   </ul>
@@ -157,7 +165,7 @@
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">9. Activity</h3>
   <p class="note">Activity shows Needs your attention, a change log in your local time, Deliveries, and Send test ticket. Send test ticket is sandbox-only, 30 per minute. The public demo key cannot open the console Activity page (401), so this list was not checked against that screen.</p>
 
-  <p class="note">Coverage for Halo and ConnectWise: <a href="/coverage/">Coverage</a>. Sandbox curl: <a href="/quickstart/">Quickstart</a>. Alert catalog and routing: <a href="/alerts/">Alerts</a>.</p>
+  <p class="note">Coverage for Autotask, ConnectWise, Halo, SuperOps, and Syncro: <a href="/coverage/">Coverage</a>. Sandbox curl: <a href="/quickstart/">Quickstart</a>. Alert catalog and routing: <a href="/alerts/">Alerts</a>.</p>
 
       <div class="btn-row" style="margin:36px 0 0">
         <a class="btn" href="/quickstart/">Quickstart</a>

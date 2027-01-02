@@ -35,7 +35,7 @@
         <div class="docs-folder">
           <button type="button" class="docs-fold" aria-expanded="false" aria-controls="fold-quickstart">Chapters</button>
           <div class="docs-fold-body" id="fold-quickstart" hidden>
-            <a href="/quickstart/connect-checklist/">Connect checklist (Halo/CW)</a>
+            <a href="/quickstart/connect-checklist/">Connect checklist</a>
           </div>
         </div>
       </div>
@@ -128,7 +128,8 @@
   <p class="note">The Done page links "Go to Activity". The sandbox Connect preview that was fetched was still on the keys step, so that link was not in the HTML. The step rail was Choose, Connect, Configure, Map companies, Done.</p>
 
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">Activity</h3>
-  <p class="note">The MSP portal is not available. Portal routes, including <code class="inline">/portal/login/request</code> and <code class="inline">/portal/login/complete</code>, return 404 <code class="inline">portal_unavailable</code> with the message "The MSP portal is not available." No sign-in email is sent. The console Activity destination returned 401 for the sandbox demo key, so it was not opened.</p>
+  <p class="note">The MSP portal is available.</p>
+  <p class="note">The console Activity page returns 401 when opened with an API key. Sign in to the console to open it.</p>
   <p class="note">A test ticket title looks like <code class="inline">[Bitlync test] {vendor display name}: ...</code>. On a sandbox dry run, <code class="inline">priority_name</code> was Informational, and <code class="inline">dry_run</code> true did not create a ticket. Repeat alerts for the same device update one open ticket when dedupe is on. Bitlync does not reopen a ticket the MSP closed. That dedupe rule is already in the alert send description.</p>
 
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">Where an alert goes</h3>
