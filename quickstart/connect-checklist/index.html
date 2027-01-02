@@ -103,7 +103,7 @@
     <li>Tip: after Halo setup, sign out of Halo and back in, or hard refresh the page. Halo caches settings, so new custom fields and settings may not show until you do</li>
     <li>Bitlync <strong>tests</strong> the connection in the flow</li>
     <li>If something is missing, fix the <strong>named</strong> permission in the PSA, then re-test</li>
-    <li>Prefer a <code class="inline">dry_run</code> / preview where the product offers it before real writes. A read-only key gets 403 <code class="inline">key_read_only</code>, including on a dry run.</li>
+    <li>Prefer a <code class="inline">dry_run</code> / preview where the product offers it before real writes</li>
   </ul>
 
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">3. Configure and Done</h3>
@@ -129,14 +129,14 @@
   <ul class="note" style="padding-left:1.2em">
     <li>Confirm Bitlync can list the routing ids for that stack. Autotask lists queues, statuses, and priorities. ConnectWise and Halo list boards, statuses, and priorities. Syncro lists statuses and priorities. SuperOps lists statuses through <code class="inline">GET /tenants/{tenant_id}/ticket-statuses</code>. SuperOps does not list boards or priorities</li>
     <li>Use those when opening or updating tickets so writes land on a board/status the MSP recognizes</li>
-    <li>Ticket create / update / note / close / time: preview with <code class="inline">dry_run</code>, then commit. A read-only key gets 403 <code class="inline">key_read_only</code>, including on a dry run.</li>
+    <li>Ticket create / update / note / close / time: preview with <code class="inline">dry_run</code>, then commit</li>
   </ul>
 
   <h3 style="font-family:var(--serif);font-size:26px;margin:36px 0 8px">7. Smoke check before calling it live</h3>
   <ul class="note" style="padding-left:1.2em">
     <li>Companies: you can read the companies you care about, and the customers you matched are listed as matched</li>
     <li>Contacts: list/match under a mapped company</li>
-    <li>Ticket: dry_run then one real create (or update) on a lab/low-risk company. A read-only key gets 403 <code class="inline">key_read_only</code>, including on a dry run.</li>
+    <li>Ticket: dry_run then one real create (or update) on a lab/low-risk company</li>
     <li>Billing: the MSP matches each service to an existing line on an existing agreement. You send an absolute quantity (0 stops billing). Bitlync never creates agreements or lines</li>
   </ul>
 
