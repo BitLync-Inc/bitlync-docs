@@ -82,8 +82,8 @@ def main() -> int:
     args = parser.parse_args()
     catalog = load_catalog()
     errors = catalog["errors"]
-    if len(errors) != 61:
-        print(f"expected 61 public error codes, found {len(errors)}", file=sys.stderr)
+    if len(errors) != 60:
+        print(f"expected 60 public error codes, found {len(errors)}", file=sys.stderr)
         return 1
     codes = [row["code"] for row in errors]
     if len(set(codes)) != len(codes):
